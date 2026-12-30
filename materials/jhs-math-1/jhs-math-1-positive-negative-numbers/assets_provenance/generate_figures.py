@@ -653,7 +653,7 @@ def fig_L06():
     cv.textbox_px(238, y_of(b) - 10, 158, 54,
                   ["「BはAより何度高い？」", "B−A＝(＋7)−(−2)"],
                   size=12, sw=MAIN_W, weight_first="bold")
-    cv.text_px(210, 320, "「〜より」の直後にあるA（基準）をひく——ひき算で2点のへだたりを求める",
+    cv.text_px(210, 320, "「より」の直前にあるA（基準）をひく——ひき算で2点のへだたりを求める",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L06_fig1_temperature_difference.svg", canvas=cv,

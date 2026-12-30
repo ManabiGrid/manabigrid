@@ -27,5 +27,5 @@
 <text x="102.0" y="242.0" font-size="11" text-anchor="start">実線＝実際にあるあめ（余りは実線で足す）</text>
 <line x1="60" y1="258" x2="96" y2="258" stroke="#000" stroke-width="2.2399999999999998" stroke-dasharray="6 4"/>
 <text x="102.0" y="262.0" font-size="11" text-anchor="start">点線＝足りない分（不足は点線で欠ける）</text>
-<text x="300.0" y="280.0" font-size="11" text-anchor="middle">上下の線分の全長（＝総数）は同じ。二通りの表し方を等号で結ぶと 4x＋18＝7x−12</text>
+<text x="300.0" y="280.0" font-size="11" text-anchor="middle">上下の実線の長さ（＝総数）は同じ。二通りの表し方を等号で結ぶと 4x＋18＝7x−12</text>
 </svg>

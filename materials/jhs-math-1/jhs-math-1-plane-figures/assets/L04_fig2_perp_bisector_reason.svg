@@ -21,9 +21,9 @@
 <circle cx="290.6" cy="160.0" r="2.5" fill="#000"/>
 <text x="293.7" y="181.3" font-size="13" text-anchor="middle" font-weight="bold">B</text>
 <circle cx="210.0" cy="92.1" r="2.5" fill="#000"/>
-<text x="223.6" y="85.5" font-size="13" text-anchor="middle" font-weight="bold">P</text>
+<text x="239.1" y="99.1" font-size="13" text-anchor="middle" font-weight="bold">P</text>
 <circle cx="210.0" cy="227.9" r="2.5" fill="#000"/>
-<text x="223.6" y="244.9" font-size="13" text-anchor="middle" font-weight="bold">Q</text>
+<text x="243.5" y="244.9" font-size="13" text-anchor="middle" font-weight="bold">Q</text>
 <circle cx="210.0" cy="160.0" r="2.5" fill="#000"/>
 <polyline points="219.0,160.0 219.0,151.0 210.0,151.0" fill="none" stroke="#000" stroke-width="1.2"/>
 <path d="M 175.9 74.7 Q 210.0 108.8 244.1 74.7" fill="none" stroke="#000" stroke-width="1.4"/>
