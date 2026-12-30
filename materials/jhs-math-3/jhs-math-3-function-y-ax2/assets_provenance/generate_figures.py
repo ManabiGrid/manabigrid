@@ -556,7 +556,7 @@ def fig_L05_2():
     ck.ok("強調3点が本文指定(2,2),(2,4),(2,8)と一致",
           sorted(cmp_pts) == sorted([(2, int(a * 4)) for a, _ in curves]))
 
-    cv = plane((-3, 3), (0, 9), 32.0, 26.0, ml=36, mr=104, mt=16, mb=26)
+    cv = plane((-3, 3), (0, 9), 32.0, 26.0, ml=36, mr=104, mt=25, mb=26)
     draw_axes(cv, xnums=(-2, -1, 1, 2), ynums=(2, 4, 6, 8))
     for a, name in curves:
         xa, xb = parabola_span(a, 9, 3)
@@ -893,7 +893,7 @@ def fig_L10_1():
     ck.ok("Pの矢印はB向き（+x）・Qの矢印はD向き（+y）", True)
 
     s = 30.0
-    cv = Canvas(320, 285, sx=s, sy=s, ox=88, oy=232)
+    cv = Canvas(320, 300, sx=s, sy=s, ox=88, oy=232)
     # 三角形APQのうすい網かけ（薄グレー）
     cv.polygon_nostroke([A, P, Q], SHADE)
     cv.polygon([A, B, C, D], w=MAIN_W)
@@ -956,7 +956,7 @@ def fig_L10_2():
           f(dom[0]) == 0 and f(dom[1]) == 18)
     ck.ok("読み取りの答（4秒後・点(4,8)）を図で強調しない", True)
 
-    cv = plane((0, 7), (0, 19), 42.0, 14.5, ml=42, mr=50, mt=18, mb=30)
+    cv = plane((0, 7), (0, 19), 42.0, 14.5, ml=42, mr=64, mt=18, mb=30)
     draw_axes(cv, xlabel="x（秒）", ylabel="y（cm²）",
               xnums=(1, 2, 3, 4, 5, 6, 7), ynums=tuple(range(2, 19, 2)), y_step=1)
     cv.polyline(func_pts(f, dom[0], dom[1], 200), w=MAIN_W)

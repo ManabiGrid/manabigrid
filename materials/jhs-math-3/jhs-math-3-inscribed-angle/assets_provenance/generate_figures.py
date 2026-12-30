@@ -290,8 +290,8 @@ def fig_L01_1():
     ck.ang("円周角∠APB=中心角÷2=50°", P, A, B, 50.0)
     ck.ok("Pは弧AB（下側）の上にない", not (aA < aP < aB))
 
-    cv = Canvas(360, 332)
-    cv.s, cv.ox, cv.oy = 100, 180, 138
+    cv = Canvas(384, 332)
+    cv.s, cv.ox, cv.oy = 100, 192, 138
     cv.arc(O, 1.0, aA, aB, w=8, color=ARC_HL)   # 弧ABの強調（薄グレー太線）
     cv.circle(O, 1.0)
     cv.line(O, A, w=MAIN_W)
@@ -303,16 +303,16 @@ def fig_L01_1():
         vertex_label(cv, p, nm)
     o_label(cv, dir_deg=180, dist_px=14)
     cv.angle_arc(P, A, B, n=1)
-    cv.angle_arc(O, A, B, n=1, r=17)
+    cv.angle_arc(O, A, B, n=2, r=17)
     ang_label(cv, P, A, B, "円周角", r_px=44, size=FS_CAP)
     ang_label(cv, O, A, B, "中心角", r_px=40, size=FS_CAP)
     mid = C(270, 1.0)
     x, y = cv.P(mid)
     cv.text_px(x, y + 24, "弧AB", size=FS, anchor="middle", weight="bold")
     arrow_px(cv, x, y + 12, x, y + 3, w=1.2)
-    cv.text_px(180, 296, "∠APB＝弧ABに対する円周角，∠AOB＝弧ABに対する中心角",
+    cv.text_px(192, 296, "∠APB＝弧ABに対する円周角，∠AOB＝弧ABに対する中心角",
                size=FS_CAP, anchor="middle")
-    cv.text_px(180, 314, "（Pは弧ABの上にはとらない。角は「どの弧に対するか」とセット）",
+    cv.text_px(192, 314, "（Pは弧ABの上にはとらない。角は「どの弧に対するか」とセット）",
                size=FS_CAP, anchor="middle")
     return dict(file="L01_fig1_inscribed_central_definition.svg", canvas=cv, lesson="L01",
                 title="円周角と中心角の定義（弧ABの強調つき）",
@@ -348,7 +348,7 @@ def fig_L01_2():
         cv.dot(p)
         vertex_label(cv, p, nm)
     o_label(cv, dir_deg=270, dist_px=26)
-    cv.angle_arc(O, A, B, n=1, r=15)
+    cv.angle_arc(O, A, B, n=2, r=15)
     mid = C(270, 1.0)
     x, y = cv.P(mid)
     cv.text_px(x, y + 24, "弧AB", size=FS, anchor="middle", weight="bold")
@@ -430,7 +430,7 @@ def fig_L02_1():
         cv.dot(p)
         vertex_label(cv, p, nm)
     o_label(cv, dir_deg=175, dist_px=14)
-    cv.angle_arc(O, A, B, n=1, r=15)
+    cv.angle_arc(O, A, B, n=2, r=15)
     ang_label(cv, O, A, B, "100°", r_px=32)
     cv.text((0.0, -0.64), "中心角", size=FS_CAP)
     mid = C(270, 1.0)
@@ -446,7 +446,7 @@ def fig_L02_1():
     cv.text_px(190, 316, "弧AB→中心角∠AOB→円周角∠APB・∠AQB の順に対応づける",
                size=FS_CAP, anchor="middle")
     cv.text_px(190, 334, "（定理(1) 円周角＝中心角×1/2 ／ 定理(2) 同じ弧なら円周角は等しい）",
-               size=FS_CAP, anchor="middle")
+               size=11, anchor="middle")
     return dict(file="L02_fig1_theorem_overview.svg", canvas=cv, lesson="L02",
                 title="円周角の定理の全体図（弧→中心角→円周角）",
                 intent="主概念1の定理図。塗り弧と2つの円周角・中心角100°の対応を矢印で示す",
@@ -476,7 +476,7 @@ def fig_L02_2():
         cv.dot(p)
         vertex_label(cv, p, nm)
     o_label(cv, dir_deg=170, dist_px=14)
-    cv.angle_arc(O, B, Cp, n=1, r=15)
+    cv.angle_arc(O, B, Cp, n=2, r=15)
     ang_label(cv, O, B, Cp, "80°", r_px=30)
     cv.angle_arc(A, B, Cp, n=1)
     ang_label(cv, A, B, Cp, "x", r_px=28)
@@ -562,7 +562,7 @@ def fig_L02_4():
     cv.text_px(180, 310, "∠BAC＝30°・∠ACD＝45°から，∠BDC・∠ABD（？）を求める",
                size=FS_CAP, anchor="middle")
     cv.text_px(180, 328, "（例題4: 1つの角につき1回塗る。同じ弧マーク＝同じ本数の角弧）",
-               size=FS_CAP, anchor="middle")
+               size=11, anchor="middle")
     return dict(file="L02_fig4_example_two_pairs.svg", canvas=cv, lesson="L02 例題4",
                 title="1つの図に円周角が2組（30°と45°）",
                 intent="例題4の図。弧BC/弧ADを塗り分け・等角は弧の本数（1重/2重）で対応",
@@ -628,6 +628,7 @@ def fig_L02_5():
     cv.circle(O, 1.0)
     cv.line(O, A, w=MAIN_W)
     cv.line(O, B, w=MAIN_W)
+    cv.line(A, B, w=MAIN_W)
     cv.line(P, A, w=MAIN_W)
     cv.line(P, B, w=MAIN_W)
     for p, nm in [(A, "A"), (B, "B"), (P, "P")]:
@@ -636,7 +637,7 @@ def fig_L02_5():
     o_label(cv, dir_deg=90, dist_px=13)
     cv.angle_arc(A, O, B, n=1, r=11)
     ang_label(cv, A, O, B, "25°", r_px=40, size=FS_CAP)
-    cv.angle_arc(P, A, B, n=1, r=11)
+    cv.angle_arc(P, A, B, n=2, r=11)
     ang_label(cv, P, A, B, "x", r_px=24, size=FS_CAP)
     cv.text_px(548, 216, "練習5（OA＝OB）", size=FS_CAP, anchor="middle", weight="bold")
 
@@ -646,7 +647,7 @@ def fig_L02_5():
                size=FS_CAP, anchor="middle")
     return dict(file="L02_fig5_practice_3_4_5.svg", canvas=cv, lesson="L02 練習3〜5",
                 title="練習3・4・5（3パネル統合）",
-                intent="同弧等角2題＋半径二等辺経由1題。塗り弧と1重弧マークで対応",
+                intent="練習3・4は同じ弧に対する等しい角を1重の印で示す。練習5は二等辺三角形の底角と求める円周角を1重・2重の印で区別",
                 params="P3: 中心角82°／P4: 中心角126°／P5: ∠OAB=25°（中心角は導出値のため非表示）",
                 checks=ck.items, check_tokens=["65°", "130°"],
                 counts={"41°": 1, "63°": 1, "25°": 1})
@@ -758,7 +759,7 @@ def fig_L02_7():
     # 残りの弧に対する中心角144°（Aの側・破線の角弧）
     cv.arc(O, 26.0 / cv.s, aC, aB, w=1.2, dash=DASH)
     cv.text((0.0, 44.0 / cv.s), "144°")
-    cv.angle_arc(A, B, Cp, n=1)
+    cv.angle_arc(A, B, Cp, n=2)
     ang_label(cv, A, B, Cp, "x", r_px=26)
     cv.text_px(170, 306, "弧BC（グレー・Aを含まない側）の中心角は大回りの216°",
                size=FS_CAP, anchor="middle")
@@ -1029,7 +1030,7 @@ def fig_L04_1():
     ang_label(cv, P, A, Q, "a", r_px=28)
     ang_label(cv, P, Q, B, "b", r_px=28)
     cv.text_px(180, 294, "作戦: Pから中心Oを通る直径PQ（破線）を引き，角をaとbに分ける",
-               size=FS_CAP, anchor="middle")
+               size=11, anchor="middle")
     cv.text_px(180, 312, "（OP＝OA＝OB＝半径→二等辺三角形が2つ現れる）",
                size=FS_CAP, anchor="middle")
     return dict(file="L04_fig1_proof_diameter_split.svg", canvas=cv, lesson="L04",
@@ -1124,7 +1125,7 @@ def fig_L05_1():
     cv.text_px(180, 294, "P・Qは直線ABの同じ側で，ABを同じ50°で見ている",
                size=FS_CAP, anchor="middle")
     cv.text_px(180, 312, "（→4点A・B・P・Qは一つの円周上にある＝破線の円が出現する）",
-               size=FS_CAP, anchor="middle")
+               size=11, anchor="middle")
     return dict(file="L05_fig1_converse_theorem.svg", canvas=cv, lesson="L05",
                 title="円周角の定理の逆（同じ側＋等角→円）",
                 intent="主概念1の定理図。まだ無い円を破線で出現させる",
@@ -1226,7 +1227,8 @@ def fig_L05_4():
         for p in (Cp, D):
             cv.line(p, A, w=MAIN_W)
             cv.line(p, B, w=MAIN_W)
-            cv.angle_arc(p, A, B, n=1, r=10)
+        cv.angle_arc(Cp, A, B, n=1, r=10)
+        cv.angle_arc(D, A, B, n=1 if labC == labD else 2, r=10)
         for p, nm, dy in [(A, "A", 16), (B, "B", 16)]:
             cv.dot(p)
             x, y = cv.P(p)
@@ -1475,7 +1477,7 @@ def fig_L07_1():
     cv.text_px(x + 4, y + 18, "E", size=FS, anchor="middle", weight="bold")
     cv.angle_arc(D, A, B, n=1)
     cv.angle_arc(B, D, Cp, n=2)
-    cv.angle_arc(E, A, B, n=1, r=11)
+    cv.angle_arc(E, A, B, n=3, r=11)
     ang_label(cv, D, A, B, "40°", r_px=30)
     ang_label(cv, B, D, Cp, "48°", r_px=30)
     ang_label(cv, E, A, B, "x", r_px=24)
@@ -1620,10 +1622,10 @@ def fig_L07_4():
         vertex_label(cv, p, nm, dist_px=13)
     o_label(cv, dir_deg=90, dist_px=12)
     cv.angle_arc(A, B, Cp, n=1, r=12)
-    cv.angle_arc(A, B, D, n=1, r=19)
+    cv.angle_arc(A, B, D, n=2, r=19)
     ang_label(cv, A, B, Cp, "24°", r_px=46, size=FS_CAP)
-    ang_label(cv, A, B, D, "x", r_px=56, size=FS_CAP)
-    cv.text_px(415, 254, "練習2（弧BC＝弧CD）", size=FS_CAP, anchor="middle", weight="bold")
+    cv.text_px(415, 254, "練習2（弧BC＝弧CD，x＝∠BAD）", size=FS_CAP,
+               anchor="middle", weight="bold")
 
     # --- パネル3（練習3）: OA=OB・∠OAB=28°→∠ACB=x ---
     aA, aB, aC = 208.0, 332.0, 90.0
@@ -1636,6 +1638,7 @@ def fig_L07_4():
     cv.circle(O, 1.0)
     cv.line(O, A, w=MAIN_W)
     cv.line(O, B, w=MAIN_W)
+    cv.line(A, B, w=MAIN_W)
     cv.line(Cp, A, w=MAIN_W)
     cv.line(Cp, B, w=MAIN_W)
     for p, nm in [(A, "A"), (B, "B"), (Cp, "C")]:
@@ -1643,7 +1646,7 @@ def fig_L07_4():
         vertex_label(cv, p, nm, dist_px=13)
     o_label(cv, dir_deg=45, dist_px=13)
     cv.angle_arc(A, O, B, n=1, r=12)
-    cv.angle_arc(Cp, A, B, n=1, r=12)
+    cv.angle_arc(Cp, A, B, n=2, r=12)
     ang_label(cv, A, O, B, "28°", r_px=40, size=FS_CAP)
     ang_label(cv, Cp, A, B, "x", r_px=24, size=FS_CAP)
     cv.text_px(140, 546, "練習3（OA＝OB）", size=FS_CAP, anchor="middle", weight="bold")
@@ -1820,6 +1823,7 @@ def fig_L08_2():
     cv.circle(O, 1.0)
     cv.line(O, A, w=MAIN_W)
     cv.line(O, B, w=MAIN_W)
+    cv.line(A, B, w=MAIN_W)
     cv.line(P, A, w=MAIN_W)
     cv.line(P, B, w=MAIN_W)
     for p, nm in [(A, "A"), (B, "B"), (P, "P")]:
@@ -1827,7 +1831,7 @@ def fig_L08_2():
         vertex_label(cv, p, nm, dist_px=13)
     o_label(cv, dir_deg=90, dist_px=13)
     cv.angle_arc(A, O, B, n=1, r=11)
-    cv.angle_arc(P, A, B, n=1, r=11)
+    cv.angle_arc(P, A, B, n=2, r=11)
     ang_label(cv, A, O, B, "31°", r_px=40, size=FS_CAP)
     ang_label(cv, P, A, B, "x", r_px=24, size=FS_CAP)
     cv.text_px(548, 216, "練習4（OA＝OB）", size=FS_CAP, anchor="middle", weight="bold")
@@ -1947,7 +1951,7 @@ def fig_L08_4():
     cv.text_px(180, 282, "ABは円Oの直径。弦ADとBCが円の内部の点Eで交わる",
                size=FS_CAP, anchor="middle")
     cv.text_px(180, 300, "（stretch: △EAC∽△EBDを証明する——直径が供給する角を探す）",
-               size=FS_CAP, anchor="middle")
+               size=11, anchor="middle")
     return dict(file="L08_fig4_stretch_diameter_similar.svg", canvas=cv,
                 lesson="L08 stretch S1",
                 title="直径×相似の融合証明図（記号のみ）",
@@ -2026,7 +2030,7 @@ PLACEMENT_SECTION = [
     '',
     '### 補足',
     '',
-    '- **充足率: 46/46**（プレースホルダ全件に対応図あり）。ファイル数は統合により34枚（統合は8ファイル21プレースホルダ分: L02×2・L03×1・L04×1・L05×1・L07×1・L08×2）。',
+    '- **充足率: 46/46**（プレースホルダ全件に対応図あり）。ファイル数は統合により34枚（統合は8ファイル20プレースホルダ分: L02×2・L03×1・L04×1・L05×1・L07×1・L08×2）。',
     '- 統合パネル図（#8〜12, #16〜17, #24〜26, #34〜37, #40〜44）は、**最初の設問の直前に1回だけ**図参照を挿入し、各設問文の【図:…】は削除する（パネル見出し「練習N」「(ア)」等が図内にあるため対応が取れる）。#20（L04 stretch）は1プレースホルダが最初から(1)(2)両方を指すため1ファイルで完結。',
     '- 答えの分離方針: 各設問の答えは図に記載していない。生成スクリプトが禁止文字列・出現回数の機械検査を行い、全34枚で合格（詳細は上表「答え漏れ検査」列）。',
     '',

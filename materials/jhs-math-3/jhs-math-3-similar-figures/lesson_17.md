@@ -50,7 +50,7 @@ license: CC-BY-4.0
 
 ## 統合演習：1つの図で章を歩き直す
 
-**図の設定**: △ABCの辺AB上に点P、辺AC上に点Qがあり、PQ∥BC。AP=4cm、PB=2cm、AQ=6cm、BC=9cm、△APQの面積は12cm²とする。
+**図の設定**: △ABCの辺AB上に点P、辺AC上に点Qがあり、PQ∥BC。AP=4cm、PB=2cm、AQ=6cm、BC=9cm、△APQの面積は8√2cm²とする。
 
 ![統合演習の共通図](assets/L17_fig1_review_common_figure.svg)
 

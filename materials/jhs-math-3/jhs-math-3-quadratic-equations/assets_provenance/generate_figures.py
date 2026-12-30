@@ -538,18 +538,23 @@ def fig_L09():
           abs(B["b1"][0] - B["b0"][0] - base) < 1e-9
           and abs(B["t0"][2] - B["b0"][2] - cut) < 1e-9)
     E = lambda k: proj(B[k])
-    # 隠れ線（破線）: 奥の底辺2本と左奥の縦辺
-    cv.line(E("b3"), E("b2"), w=AUX_W, dash=DASH)
-    cv.line(E("b2"), E("b1"), w=AUX_W, dash=DASH)
-    cv.line(E("b3"), E("t3"), w=AUX_W, dash=DASH)
-    # 見える線: 手前の底辺2本・縦辺3本・上のふち4本
+    # ふたがないので、上のふちより内側に見える部分は実線。
+    # 底面から上のふちまで視線をたどったときの奥行きの差。
+    d = cut / DEPTH[1]
+    left = proj((0, d, 0))
+    back = proj((base - d * DEPTH[0], base, 0))
+    cv.line(E("b0"), left, w=AUX_W, dash=DASH)
+    cv.line(back, E("b2"), w=AUX_W, dash=DASH)
+    cv.line(left, E("b3"), w=MAIN_W)
+    cv.line(E("b3"), back, w=MAIN_W)
+    cv.line(E("b3"), E("t3"), w=MAIN_W)
     cv.line(E("b0"), E("b1"), w=MAIN_W)
-    cv.line(E("b0"), E("b3"), w=MAIN_W)
+    cv.line(E("b2"), E("b1"), w=MAIN_W)
     cv.line(E("b0"), E("t0"), w=MAIN_W)
     cv.line(E("b1"), E("t1"), w=MAIN_W)
     cv.line(E("b2"), E("t2"), w=MAIN_W)
     cv.polygon([E("t0"), E("t1"), E("t2"), E("t3")], w=MAIN_W)
-    cv.dim(E("b1"), E("t1"), "2cm", offset=(0.55, 0), size=FS,
+    cv.dim(E("b0"), E("t0"), "2cm", offset=(-0.55, 0), size=FS,
            away=proj((base / 2, base / 2, cut / 2)))
     xc, _ = cv.P(proj((base / 2, base / 2 + 1.0, 0)))
     cv.text_px(xc, 262, "容積 72cm³", size=FS, anchor="middle", weight="bold")

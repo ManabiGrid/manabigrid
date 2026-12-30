@@ -7,7 +7,7 @@ generate_figures.py — 中3数学「相似」単元 図版パラメトリック
 様式: docs/SPEC_figures.md に準拠（内部規約の要旨は同SPECに反映済み）。
 
 - 実行: python3 generate_figures.py
-- 出力: ../assets/L{NN}_fig{n}_{slug}.svg（8枚）と FIGURE_MANIFEST.md（この階層・自動生成）
+- 出力: ../assets/L{NN}_fig{n}_{slug}.svg（20枚）と FIGURE_MANIFEST.md（この階層・自動生成）
 - 依存: Python標準ライブラリのみ（math / pathlib / datetime / html）
 - 幾何の自己検証: 各図の build 関数内の check() が assert 相当の検算を行い、
   1つでも失敗すると例外で停止して図を出力しない。
@@ -291,8 +291,8 @@ def fig_L01():
     ck = Checker()
     for (p, q), (r_, s_), name in [((A, B), (D, E), "AB:DE"), ((B, C), (E, F), "BC:EF"),
                                    ((C, A), (F, D), "CA:FD")]:
-        ratio = dist(r_, s_) / dist(p, q)
-        ck.ok(f"相似比 {name}=1:2", abs(ratio - k) < 1e-9, f"実測比={ratio:.6f}")
+        ratio = dist(p, q) / dist(r_, s_)
+        ck.ok(f"相似比 {name}=1:2", abs(ratio - 1 / k) < 1e-9, f"実測比={ratio:.6f}")
     ck.ok("辺長=本文値(5,7,9)/(10,14,18)cm",
           abs(dist(A, B) - 5) < 1e-9 and abs(dist(E, F) - 14) < 1e-9 and abs(dist(F, D) - 18) < 1e-9)
 
@@ -467,8 +467,9 @@ def fig_L08():
     gap1, gap2 = 40.0, 60.0      # 平行線の間隔px（比2:3で任意）
 
     yl, ym, yn = 100.0, 100.0 - gap1, 100.0 - gap1 - gap2  # ℓ,m,n（数学座標y）
-    # 斜線1（左）: x = 40 + 0.5*(100-y)
-    A = (40.0, yl); B = (40 + 0.5 * gap1, ym); C = (40 + 0.5 * (gap1 + gap2), yn)
+    # 斜線1（左）: 同じ縮尺でAB:A′B′=6:8となるようにする
+    dx = math.sqrt((r1 / s1) ** 2 * (1 + 0.9 ** 2) - 1)
+    A = (40.0, yl); B = (40 + dx * gap1, ym); C = (40 + dx * (gap1 + gap2), yn)
     # 斜線2（右）: x = 200 - 0.9*(100-y)
     A2 = (200.0, yl); B2 = (200 - 0.9 * gap1, ym); C2 = (200 - 0.9 * (gap1 + gap2), yn)
 
@@ -478,11 +479,12 @@ def fig_L08():
           f"実測比={dist(A, B) / dist(B, C):.6f}")
     ck.ok("A′B′:B′C′ = 2:3（幾何実測）",
           abs(dist(A2, B2) / dist(B2, C2) - 2 / 3) < 1e-9)
+    ck.ok("AB:A′B′=6:8", abs(dist(A, B) / dist(A2, B2) - r1 / s1) < 1e-9)
     ck.ok("本文の答 x=12 と整合（8×9/6=12）", abs(s1 * r2 / r1 - 12.0) < 1e-9)
 
     cv = Canvas(460, 260)
     cv.s = 1.7
-    cv.ox, cv.oy = 30, 190
+    cv.ox, cv.oy = 30, 195
     # 平行線 ℓ, m, n
     for y, nm in [(yl, "ℓ"), (ym, "m"), (yn, "n")]:
         cv.line((0, y), (230, y), w=MAIN_W)
@@ -502,7 +504,7 @@ def fig_L08():
     for p, nm in [(A2, "A′"), (B2, "B′"), (C2, "C′")]:
         cv.dot(p)
         x, y = cv.P(p)
-        cv.text_px(x + 16, y - 7, nm, size=FS, anchor="middle", weight="bold")
+        cv.text_px(x + 27, y - 7, nm, size=FS, anchor="middle", weight="bold")
     # 線分長ラベル（本文例題1の数値）
     for p, q, lab, side in [(A, B, "6cm", -1), (B, C, "9cm", -1),
                             (A2, B2, "8cm", 1), (B2, C2, "x cm", 1)]:
@@ -516,7 +518,7 @@ def fig_L08():
     return dict(file="L08_fig1_three_parallel_lines.svg", canvas=cv, lesson="L08",
                 title="平行な3直線が2直線を切り取る線分の比",
                 intent="主概念＋例題1の図。AB:BC=A′B′:B′C′",
-                params="間隔比2:3（=6:9）・斜線2本は傾き別（0.5 / −0.9）で比の不変を見せる",
+                params="間隔比2:3（=6:9）・下へ1進むごとに左の直線は右へ約0.135、右の直線は左へ0.9進む",
                 checks=ck.items)
 
 
@@ -546,7 +548,9 @@ def fig_L10():
     cv.polygon([A, B, C])
     cv.line(M, N, w=MAIN_W)
     g = centroid(A, B, C)
-    for p, nm in zip((A, B, C), "ABC"):
+    x, y = cv.P(A)
+    cv.text_px(x - 15, y + 4.5, "A", size=FS, anchor="middle", weight="bold")
+    for p, nm in zip((B, C), "BC"):
         cv.label_out(p, g, nm)
     for p, nm, dx in [(M, "M", -14), (N, "N", 14)]:
         cv.dot(p)
@@ -665,7 +669,7 @@ def fig_L15_tree():
 
     cv = Canvas(400, 282)
     cv.s = 22.0
-    cv.ox, cv.oy = 46, 218
+    cv.ox, cv.oy = 54, 218
     # 地面
     cv.line((-1.4, 0), (11.8, 0), w=MAIN_W)
     # 観測者（最小限: 足元→目の縦線＋頭の丸）
@@ -831,7 +835,7 @@ def fig_L02():
     return dict(file="L02_fig1_similarity_ratio.svg", canvas=cv, lesson="L02",
                 title="相似比と対応する辺・角の求値（△ABC∽△DEF）",
                 intent="例題1の図。∽の並び順から対応を読み、相似比→EF・∠Dへ（問う値は？表記）",
-                params="AB=8,BC=10,∠A=70°,DE=12（ACは厳密解9.33を計算）・k=DE/AB（相似比は答えのため値非表示）",
+                params="AB=8,BC=10,∠A=70°,DE=12（ACは約9.33）・k=DE/AB（相似比は答えのため値非表示）",
                 checks=ck.items)
 
 
@@ -1447,12 +1451,12 @@ def fig_L16():
 
 # ===========================================================================
 # 図20: L17 統合演習の共通図
-# 本文根拠: lesson_17.md 統合演習「PQ∥BC, AP=4, PB=2, AQ=6, BC=9, △APQ=12cm²」
-# 答え漏れ注意: 問1相似比2:3・問4 QC=3/PQ=6・問5 27cm²は書かない（answer_key_L17と照合）
+# 本文根拠: lesson_17.md 統合演習「PQ∥BC, AP=4, PB=2, AQ=6, BC=9, △APQ=8√2cm²」
+# 答え漏れ注意: 問1相似比2:3・問4 QC=3/PQ=6・問5 18√2cm²は書かない（answer_key_L17と照合）
 # ===========================================================================
 def fig_L17():
     # --- パラメータ（本文 統合演習の設定 と一致させる） ---
-    AP, PB, AQ, BC, area_apq = 4.0, 2.0, 6.0, 9.0, 12.0
+    AP, PB, AQ, BC, area_apq = 4.0, 2.0, 6.0, 9.0, 8 * math.sqrt(2)
     AB = AP + PB                    # 6
     AC = AQ * AB / AP               # 9（AQ:AC=AP:AB=2:3 から従属的に決まる）
 
@@ -1469,8 +1473,9 @@ def fig_L17():
     ck.ok("answer_key_L17と整合: 相似比2:3・QC=3cm・PQ=6cm（図には？で示す）",
           abs(dist(A, P) / dist(A, B) - 2 / 3) < 1e-9 and abs(dist(Q, C) - 3) < 1e-9
           and abs(dist(P, Q) - 6) < 1e-9, f"QC={dist(Q, C):.4f}, PQ={dist(P, Q):.4f}")
-    ck.ok("answer_key_L17と整合: △ABC=12×(3/2)²=27cm²（図には書かない）",
-          abs(area_apq * (3 / 2) ** 2 - 27) < 1e-12)
+    ck.ok("answer_key_L17と整合: △ABC=8√2×(3/2)²=18√2cm²（図には書かない）",
+          abs(abs(cross(A, P, Q)) / 2 - area_apq) < 1e-12
+          and abs(abs(cross(A, B, C)) / 2 - area_apq * (3 / 2) ** 2) < 1e-12)
 
     cv = Canvas(420, 240)
     cv.s = 24.0
@@ -1491,8 +1496,8 @@ def fig_L17():
     seg_label(cv, Q, C, "？", off=-12, size=11)
     seg_label(cv, B, C, "9cm", off=13, size=11)
     seg_label(cv, P, Q, "？", off=13, t=0.38, size=11)
-    cv.text((2.5, 2.55), "12cm²", size=11)
-    cv.text_px(210, 205, "PQ∥BC，AP=4cm，PB=2cm，AQ=6cm，BC=9cm，△APQ=12cm²",
+    cv.text((2.5, 2.55), "8√2cm²", size=11)
+    cv.text_px(210, 205, "PQ∥BC，AP=4cm，PB=2cm，AQ=6cm，BC=9cm，△APQ=8√2cm²",
                size=FS_CAP, anchor="middle")
     cv.text_px(210, 222, "（統合演習 問1〜5の共通図: 相似比・QC・PQ・△ABCの面積を求める）",
                size=FS_CAP, anchor="middle")
@@ -1500,7 +1505,7 @@ def fig_L17():
     return dict(file="L17_fig1_review_common_figure.svg", canvas=cv, lesson="L17",
                 title="統合演習の共通図（PQ∥BC）",
                 intent="問1〜5を1つの図で貫く章末の共通図。問う値はすべて？表記",
-                params="AP=4,PB=2,AQ=6,BC=9,△APQ=12cm²（AC=9は比から従属決定）",
+                params="AP=4,PB=2,AQ=6,BC=9,△APQ=8√2cm²（AC=9は比から従属決定）",
                 checks=ck.items)
 
 
