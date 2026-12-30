@@ -25,7 +25,7 @@ license: CC-BY-4.0
 | 語尾の音 | 元の動詞の終わり方 | 綴り | 例 |
 |---|---|---|---|
 | /s/ | 静かに終わる音（無声音） | -s | likes, wants |
-| /z/ | 響いて終わる音（有声音・母音） | -s | plays, lives |
+| /z/ | 響いて終わる音（有声音・母音） | 多くは -s | plays, lives |
 | /ɪz/ | シューッとした音（ch, sh, s 等） | -es（use, change のように e で終わる語は s を足すだけ：uses, changes） | watches, teaches |
 
 判定の順番：**まず**シューッと終わる音か（→ /ɪz/）→**次に**のどが響くか（→ /z/）→どちらでもなければ /s/。/z/ は「響く」と「シューッ」の両方の性質を持つため、use のような語をこの順で見ないと /z/ と誤判定しやすい。
@@ -65,7 +65,7 @@ stretch 正答：uses /ɪz/・helps /s/・washes /ɪz/（use は響いて終わ�
 
 ### 許容範囲
 
-- **達成**：He/She の文3文以上／接続語1回以上／順序（名前→関係→内容→ひとこと）が概ね守られ、カードと照合して「その人について新しく知ったこと」が1つ以上正しく紹介に入っている（録音の聞き返し、またはメモとカードの照合で自分で判定できる）。
+- **達成**：発表全体が3〜5文で、He/She を使って人物を紹介している／接続語1回以上／順序（名前→関係→内容→ひとこと）が概ね守られ、カードと照合して「その人について新しく知ったこと」が1つ以上正しく紹介に入っている（録音の聞き返し、またはメモとカードの照合で自分で判定できる）。
 - **許容**：-s 脱落（She play badminton.）は伝達が成立していれば達成に含める。発音・流暢さは判定対象外。メモ（語句のみ）をチラ見しながらの発表は可。
 - **上限の確認**：段落構成・原稿の暗記・5文超の長さは**求めない**（発表イの上限「簡単な語句や文」内）。
 - **要支援**：主語が I のまま最後まで進む／単語の羅列で文にならない——発表のやり直しではなく、導入の順序ガイドに戻して1文ずつ口頭再構成。
@@ -74,7 +74,7 @@ stretch 正答：uses /ɪz/・helps /s/・washes /ɪz/（use は響いて終わ�
 
 ### 模範下書き例（Haruto 版・新規自作）
 
-> This is Haruto. He is in the science club. He likes the stars, so he watches the night sky every night. He doesn't have a telescope now, but he wants a big one. Please talk to him about space!
+> This is Haruto. He is in the science club. He likes the stars, so he watches the night sky from his window. He wants a big telescope! Please talk to him about space!
 
 ### 2軸判定の模範（セルフレビュー運用の答え）
 
@@ -101,7 +101,7 @@ stretch 正答：uses /ɪz/・helps /s/・washes /ɪz/（use は響いて終わ�
 ### 振り返り（模範記入例・日本語）
 
 - つまずきやすかった形：「質問の文で does を忘れて、そのまま語順だけで聞いてしまう」
-- 確認の言葉：「質問はまず相棒（do / does）を置いてから」
+- 確認の言葉：「一般動詞の Yes/No の質問は do / does から」
 
 ### 許容範囲
 

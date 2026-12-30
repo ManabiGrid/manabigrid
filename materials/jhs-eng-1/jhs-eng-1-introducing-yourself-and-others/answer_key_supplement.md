@@ -26,8 +26,8 @@ license: CC-BY-4.0
 ### stretch 模範例
 
 - 補足1文：My dog is three years old. / I want a new racket.
-- 質問例：Do you play badminton on weekends? / Do you like dogs?
-  - Do you...? が正しく作れなくても、この段階では意図が伝わる疑問（You like dogs? の上げ調子）を試みとして肯定的に扱う。
+- 質問例：Do you make curry on Sundays? / Do you like cooking?
+  - Do you...? が正しく作れなくても、この段階では意図が伝わる疑問（You like cooking? の上げ調子）を試みとして肯定的に扱う。
 
 ## Lesson 2
 
@@ -56,7 +56,7 @@ license: CC-BY-4.0
   > This is Mika. She is on the tennis team. She likes anime movies, and she cooks on Sundays.
 
 **許容範囲・判定基準**：
-- この時間の達成判定は「**He/She を選べたか（人称の転換）**」と「**人物像が伝わる形で言えたか**（カードと照合して情報3つ以上が正しい）」の2点。動詞の -s は次時に整理するため、She like... と言っても**この時間は誤答扱いにしない**（気付きの素材としてメモ）。
+- この時間の達成判定は「**He/She を選べたか（人称の転換）**」と「**人物像が伝わる形で言えたか**（カードと照合して情報3つ以上が正しい。名前も1つと数えてよい）」の2点。動詞の -s は次時に整理するため、She like... と言っても**この時間は誤答扱いにしない**（気付きの素材としてメモ）。
 - I のまま紹介し続けてしまう場合は、録音を聞き返して「これは誰の話に聞こえる？」と自分に問い直す（場面の力で気付く。文法説明での訂正はしない）。
 
 ### 展開2「聞き比べ」想定される気付き（正答例）
