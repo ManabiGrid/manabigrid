@@ -48,11 +48,11 @@
 <text x="262.0" y="44.3" font-size="10" text-anchor="start" fill="#666">満水後はこの式では表せない</text>
 <circle cx="70.0" cy="318.0" r="3.2" fill="#000"/>
 <circle cx="358.0" cy="66.0" r="3.2" fill="#000"/>
-<text x="76.0" y="305.6" font-size="10.5" text-anchor="start">(0, 4)</text>
+<text x="83.2" y="332.9" font-size="10.5" text-anchor="start">(0, 4)</text>
 <text x="364.0" y="89.3" font-size="10.5" text-anchor="start">(12, 40)</text>
 <text x="192.4" y="136.9" font-size="12.5" text-anchor="start" font-weight="bold">y＝3x＋4</text>
 <text x="214.0" y="335.7" font-size="10.5" text-anchor="middle" font-weight="bold">xの変域 0 ≤ x ≤ 12</text>
 <text x="78.4" y="115.2" font-size="10.5" text-anchor="start" font-weight="bold">yの変域 4 ≤ y ≤ 40</text>
-<text x="235.0" y="400.0" font-size="11.5" text-anchor="middle">水そうの深さ y＝3x＋4 が場面を表すのは 0 ≤ x ≤ 12（満水まで）だけ</text>
+<text x="235.0" y="400.0" font-size="11.5" text-anchor="middle">水の深さ y＝3x＋4 が場面を表すのは 0 ≤ x ≤ 12（満水まで）だけ</text>
 <text x="235.0" y="420.0" font-size="11.5" text-anchor="middle">（12分をこえると、式では計算できても場面には合わない）</text>
 </svg>

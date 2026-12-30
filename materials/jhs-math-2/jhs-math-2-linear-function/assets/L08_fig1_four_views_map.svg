@@ -27,7 +27,7 @@
 <polygon points="388.0,92.0 384.8,99.0 380.7,94.3" fill="#000"/>
 <line x1="376.0" y1="86.0" x2="315.3" y2="139.4" stroke="#000" stroke-width="1.4"/>
 <polygon points="310.0,144.0 313.2,137.0 317.3,141.7" fill="#000"/>
-<text x="368.0" y="112.0" font-size="10.5" text-anchor="start" font-weight="bold">L03 かく</text>
+<text x="368.0" y="124.0" font-size="10.5" text-anchor="start" font-weight="bold">L03 かく</text>
 <text x="302.0" y="132.0" font-size="10.5" text-anchor="end" font-weight="bold">L04 読む</text>
 <line x1="244.0" y1="290.0" x2="244.0" y2="215.0" stroke="#000" stroke-width="1.4"/>
 <polygon points="244.0,208.0 247.2,215.0 240.8,215.0" fill="#000"/>

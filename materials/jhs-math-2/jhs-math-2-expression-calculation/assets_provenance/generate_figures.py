@@ -218,8 +218,8 @@ def fig_L01():
     cv = Canvas(440, 250)
     cv.add_hatch()
     # 上段: 元の式と切り取り位置（＋・−の直前に破線のハサミ線）
-    cv.text_px(220, 40, "7a − 2 − 4a ＋ 6", size=20, anchor="middle",
-               weight="bold")
+    for x, term in zip((130, 182, 240, 298), ("7a", "−2", "−4a", "＋6")):
+        cv.text_px(x, 40, term, size=20, anchor="middle", weight="bold")
     for cx in (156, 208, 272):      # 各符号の直前
         cv.raw(f'<line x1="{cx}" y1="20" x2="{cx}" y2="52" stroke="#000" '
                f'stroke-width="{AUX_W}" stroke-dasharray="{DASH}"/>')
@@ -341,9 +341,10 @@ def fig_L03():
 
     def dist_panel(y0, head, a_txt, b_txt, res, note):
         """1段分: 係数→かっこ内2項への曲線矢印と結果"""
-        cv.text_px(96, y0, head, size=19, anchor="middle", weight="bold")
+        for x, part in zip((44, 61, 92, 140, 168), (head[0], "(", a_txt, b_txt, ")")):
+            cv.text_px(x, y0, part, size=19, anchor="middle", weight="bold")
         # 係数から各項への矢印（かっこの上をまたぐ弧の代わりに折れ線矢印）
-        x_k = 96 - len(head) * 4.6         # 係数のおよその位置
+        x_k = 44  # 係数の位置
         cv.raw(f'<path d="M {x_k:.0f} {y0 - 18} Q {x_k + 26:.0f} {y0 - 34} '
                f'{x_k + 46:.0f} {y0 - 20}" fill="none" stroke="#000" '
                f'stroke-width="1.2"/>')
@@ -436,7 +437,7 @@ def fig_L05_2():
           10 * a + b == 37)
     ck.ok("誤答「ab」＝a×b＝21は別の数（本文の注意と一致）",
           a * b == 21 and a * b != 10 * a + b)
-    ck.ok("一般形: 10a＋bはa,b＝1..9の全組で2けたの数（10〜99）",
+    ck.ok("一般形: 10a＋bはa＝1..9、b＝0..9の全組で2けたの数（10〜99）",
           all(10 <= 10 * p + q <= 99 for p in range(1, 10) for q in range(0, 10)))
 
     cv = Canvas(440, 226)
@@ -673,7 +674,7 @@ def fig_L09():
     cv.dot((d / 2, 0), r=2.5)
     cv.line((d / 2, 0), (d / 2 + r * math.cos(-0.5), r * math.sin(-0.5)),
             w=AUX_W, dash=DASH)
-    cv.text((d / 2 + 0.62 * r, -0.62 * r), "r m", size=FS)
+    cv.text((d / 2 + 0.47 * r, -0.62 * r), "r m", size=FS)
     # レーン幅 1m（右側・内外の線の間）
     cv.dim((d / 2 + r, 0), (d / 2 + r + w_lane, 0), "1m",
            offset=(0, 0), size=12, away=(0, 0), lab_off=15)
@@ -688,7 +689,7 @@ def fig_L09():
     return dict(file="L09_fig1_track_lanes.svg", canvas=cv, lesson="L09",
                 title="両端が半円のトラック（直線d・内側の半径r・レーン幅1m）",
                 intent="導入の場面図。求める1周の差は「？」で示し、答えの値は書かない",
-                src="lesson_09.md 導入（20行目の既存参照）",
+                src="lesson_09.md 導入（19行目の既存参照）",
                 params="直線d・内側半径r・レーン幅1m／半円は61点の折れ線近似／"
                        "差がd,rに無関係なことはassertのみで検算",
                 checks=ck.items)
@@ -725,7 +726,7 @@ def fig_L09_2():
                   size=12, weight_first=None)
     arrow_px(cv, 190, 66, 118, 126, w=1.4)
     arrow_px(cv, 250, 66, 322, 126, w=1.4)
-    cv.text_px(120, 100, "そのまま読む", size=11, anchor="middle")
+    cv.text_px(110, 100, "そのまま読む", size=11, anchor="middle")
     cv.text_px(322, 100, "変形して読む", size=11, anchor="middle")
     cv.text_px(220, 226, "同じ数が、どの形に整えるかで違う顔を見せる",
                size=FS, anchor="middle", weight="bold")
@@ -752,12 +753,12 @@ FIGS = [fig_L01, fig_L02, fig_L03, fig_L05_1, fig_L05_2, fig_L06, fig_L07,
 FORBIDDEN = {
     "L01_fig1_terms_split_and_group.svg": ["4a＋4", "2x＋3", "5x＋2", "5x−2"],
     "L02_fig1_like_terms_sorting.svg": ["4x＋7y", "4a−5b", "−3x²＋4x", "5ab−4"],
-    "L03_fig1_distribute_to_all.svg": ["8a−4b", "−2a−b", "5a−2b", "2x＋5y"],
+    "L03_fig1_distribute_to_all.svg": ["8a−4b", "−2a−b", "5a＋2b", "2x＋5y"],
     "L05_fig1_even_odd_number_line.svg": ["5n", "2n−1", "3n＋1"],
     "L05_fig2_place_value_10a_plus_b.svg": ["10b＋a"],
     "L06_fig1_four_step_explanation.svg": ["2(m＋n)", "2n＋1、n＋1"],
     "L07_fig1_digit_swap_sum.svg": ["9(a−b)", "9a−9b", "5(n", "9の倍数"],
-    "L08_fig1_solve_for_a.svg": ["9−3y", "4x−7", "V/(ab)", "2m−a", "(3−4x)/2"],
+    "L08_fig1_solve_for_a.svg": ["9−3y", "4x−7", "V/(ab)", "2m−a", "(10−5x)/2", "5−(5/2)x"],
     "L09_fig1_track_lanes.svg": ["2π", "4π", "6.28"],
     "L09_fig2_two_faces_of_expression.svg": ["2(m＋n)−1", "5n＋5", "10a＋5"],
 }
@@ -822,7 +823,7 @@ def main():
         "## 答えの分離方針の扱い",
         "",
         "- 近隣の練習・設問の答（L01練習の4a＋4・L03練習の−2a−b・L05練習の5n/2n−1・"
-        "L07練習1の9(a−b)・L08練習のy＝(3−4x)/2など・L09の差2π/4π/2πa）は図に書かない。",
+        "L07練習1の9(a−b)・L08練習のy＝(10−5x)/2など・L09の差2π/4π/2πa）は図に書かない。",
         "- 図に載る式・数値はすべて該当レッスン本文が地の文で明示する解説値"
         "（3a＋4・3x＋4y・6a−15b・11(a＋b)・a＝2S/h・25など）に限る。",
         "- L09のトラック図は、求める1周の差を「？」で示し、答えの値（2π）は"

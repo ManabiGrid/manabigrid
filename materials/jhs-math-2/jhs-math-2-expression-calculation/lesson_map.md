@@ -91,7 +91,7 @@ format: タグ付きcore（3コロン構文・view_generator準拠。:::answer�
 
 ## ファイル構成と解答分離
 
-- 本文: lesson_01.md〜lesson_10.md（タグ付きcore。:::zatsudan各1・:::guide 2〜3・:::stretch。**:::answerは不使用**）
+- 本文: lesson_01.md〜lesson_10.md（タグ付きcore。:::zatsudan各1・:::guide 1〜2・:::stretch。**:::answerは不使用**）
 - 解答: answer_key_L01-04.md／answer_key_L05-07.md／answer_key_L08-10.md（全設問＋stretch設問の解答・検算過程つき。計算問題には代入検算、等式の変形には「元の等式に戻す」検算を添える）
 - 各レッスン末に「対応解答: answer_key_xx.md」の1行を置く。
 - 指導者メモ: teacher_notes.md（数値・出典・年度・問題番号・指標名をsummary記載分のみ正確に転記。並置注記・準正答→正答の変換禁止等の解釈規律を保存）。

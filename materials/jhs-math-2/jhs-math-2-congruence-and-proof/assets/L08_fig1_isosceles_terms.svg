@@ -15,5 +15,5 @@
 <text x="210.0" y="220.4" font-size="12" text-anchor="middle">底辺</text>
 <text x="163.0" y="183.4" font-size="12" text-anchor="middle">底角</text>
 <text x="257.0" y="183.4" font-size="12" text-anchor="middle">底角</text>
-<text x="210.0" y="238.0" font-size="12" text-anchor="middle">等しい2辺の間の角＝頂角、向かい合う辺＝底辺、底辺の両端＝底角</text>
+<text x="210.0" y="238.0" font-size="12" text-anchor="middle">等しい2辺の間の角＝頂角、向かい合う辺＝底辺、底辺の両端の角＝底角</text>
 </svg>

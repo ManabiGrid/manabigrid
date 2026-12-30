@@ -6,7 +6,7 @@
 <rect x="0" y="0" width="470" height="240" fill="#fff"/>
 <polygon points="80.0,105.0 15.4,190.0 80.0,190.0" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/>
 <text x="85.3" y="95.5" font-size="13" text-anchor="middle" font-weight="bold">A</text>
-<text x="2.9" y="202.8" font-size="13" text-anchor="middle" font-weight="bold">B</text>
+<text x="7.9" y="199.5" font-size="13" text-anchor="middle" font-weight="bold">B</text>
 <text x="89.1" y="206.5" font-size="13" text-anchor="middle" font-weight="bold">C</text>
 <polyline points="71.0,190.0 71.0,181.0 80.0,181.0" fill="none" stroke="#000" stroke-width="1.2"/>
 <line x1="51.3" y1="150.2" x2="44.1" y2="144.8" stroke="#000" stroke-width="1.4"/>
@@ -31,5 +31,5 @@
 <line x1="321.3" y1="150.2" x2="314.1" y2="144.8" stroke="#000" stroke-width="1.4"/>
 <line x1="385.9" y1="144.8" x2="378.7" y2="150.2" stroke="#000" stroke-width="1.4"/>
 <text x="128.0" y="224.0" font-size="12" text-anchor="middle">△ABCと△DEF（斜辺と他の1辺が等しい）</text>
-<text x="360.0" y="224.0" font-size="12" text-anchor="middle">DFをACに重ねて貼るとB・C・Gは一直線</text>
+<text x="355.0" y="224.0" font-size="12" text-anchor="middle">DFをACに重ねて貼るとB・C・Gは一直線</text>
 </svg>

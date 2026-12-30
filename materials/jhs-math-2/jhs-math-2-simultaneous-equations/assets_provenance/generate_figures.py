@@ -469,8 +469,9 @@ def fig_L04():
     cv = Canvas(450, 240)
     # ①の式（yの正体）
     cv.text_px(60, 52, "①", size=FS)
-    cv.text_px(96, 52, "y＝x＋3", size=17, anchor="start", weight="bold")
-    cv.ellipse_px(140, 47, 25, 16, w=AUX_W, dash=DASH)     # x＋3 を囲む
+    cv.text_px(96, 52, "y＝", size=17, anchor="start", weight="bold")
+    cv.text_px(150, 52, "x＋3", size=17, anchor="middle", weight="bold")
+    cv.ellipse_px(150, 47, 25, 16, w=AUX_W, dash=DASH)     # x＋3 を囲む
     cv.text_px(226, 47, "「yはx＋3と同じもの」", size=11, anchor="start")
     # ②の式（置きかえ先）
     cv.text_px(60, 110, "②", size=FS)
@@ -483,8 +484,10 @@ def fig_L04():
     cv.text_px(196, 80, "まるごと置きかえ", size=11, anchor="start")
     # 置きかえた結果
     arrow_px(cv, 130, 128, 130, 152, w=1.4)
-    cv.text_px(96, 174, "x＋2(x＋3)＝12", size=17, anchor="start", weight="bold")
-    cv.ellipse_px(155, 169, 29, 16, w=AUX_W, dash=DASH)
+    cv.text_px(96, 174, "x＋2", size=17, anchor="start", weight="bold")
+    cv.text_px(168, 174, "(x＋3)", size=17, anchor="middle", weight="bold")
+    cv.text_px(202, 174, "＝12", size=17, anchor="start", weight="bold")
+    cv.ellipse_px(168, 169, 31, 19, w=AUX_W, dash=DASH)
     cv.text_px(250, 160, "急所: 必ずかっこ付きで。", size=11, anchor="start")
     cv.text_px(250, 174, "2×x＋3 と書くと「全体の2倍」が", size=11, anchor="start")
     cv.text_px(250, 188, "「xだけ2倍」に化けてしまう", size=11, anchor="start")
@@ -548,9 +551,9 @@ def fig_L05():
     cv.textbox_px(jx, jy, jw, jh, ["基本の形", "ax＋by＝c が2本"], size=FS,
                   sw=BOLD_W * 0.6, weight_first="bold")
     for (bx, by, bw, bh, _) in tops:
-        arrow_px(cv, bx + bw / 2, by + bh + 2, jx + jw / 2 + (bx - 187) * 0.28,
+        arrow_px(cv, bx + bw / 2, by + bh + 22, jx + jw / 2 + (bx - 187) * 0.28,
                  jy - 4, w=1.4)
-    cv.text_px(240, 138, "整理して戻す（右辺も同じ数をかける・その式の両辺だけ）",
+    cv.text_px(240, 109, "整理して戻す（右辺も同じ数をかける・その式の両辺だけ）",
                size=11, anchor="middle")
     # 下段: いつもの解き方
     arrow_px(cv, 240, jy + jh + 4, 240, 248, w=1.6, head=8)
@@ -586,14 +589,17 @@ def fig_L06():
           and abs(p1 * x + p2 * y - total_c) < 1e-9)
     ck.ok("代金検算 80×7＋120×3＝560＋360＝920（本文ステップ4と一致）",
           p1 * 7 + p2 * 3 == 560 + 360 == 920)
-    ck.ok("行が単位ごと（個数の行・代金の行）で、行ごとにそのまま式になる構成", True)
+    rows = [("個数（個）", ["x", "y", "10"]), ("代金（円）", ["80x", "120y", "920"])]
 
     cv = Canvas(560, 260)
     x0, y0 = 48, 46
     cw, ch = 74, 30
     heads = ["", "飲み物", "パン", "合計"]
-    rows = [("個数（個）", ["x", "y", "10"]),
-            ("代金（円）", ["80x", "120y", "920"])]
+    eqs = ["x＋y＝10", "80x＋120y＝920"]
+    ck.ok("行が単位ごと（個数の行・代金の行）で、行ごとにそのまま式になる構成",
+          rows == [("個数（個）", ["x", "y", str(total_n)]),
+                   ("代金（円）", [f"{p1}x", f"{p2}y", str(total_c)])]
+          and eqs == [f"{a}＋{b}＝{c}" for _, (a, b, c) in rows])
     # ヘッダ行
     for j, h in enumerate(heads):
         cv.rect_px(x0 + j * cw, y0, cw, ch, sw=AUX_W,
@@ -612,7 +618,6 @@ def fig_L06():
             cv.text_px(x0 + (j + 1) * cw + cw / 2, ry + ch / 2 + FS * 0.35,
                        s, size=FS, anchor="middle")
     # 行→式の矢印
-    eqs = ["x＋y＝10", "80x＋120y＝920"]
     for i, eq in enumerate(eqs):
         ry = y0 + (i + 1) * ch + ch / 2
         arrow_px(cv, x0 + 4 * cw + 8, ry, x0 + 4 * cw + 42, ry, w=1.4)
@@ -703,8 +708,12 @@ def fig_L08():
     ck = Checker()
     # 総合演習1(1): { 4x＋3y＝1, 2x−y＝3 } を加減法相当（クラメル）で
     xa, ya = solve2(4, 3, 1, 2, -1, 3)
-    ck.ok("総合演習1(1)の解が両式を満たす（値は図に書かない）",
-          abs(4 * xa + 3 * ya - 1) < 1e-9 and abs(2 * xa - ya - 3) < 1e-9)
+    # 代入法: y＝2x−3 なので、4x＋3(2x−3)＝1。
+    xa_sub = (1 + 3 * 3) / (4 + 3 * 2)
+    ya_sub = 2 * xa_sub - 3
+    ck.ok("総合演習1(1): 代入法と加減法で同じ解になる（値は図に書かない）",
+          abs(xa - xa_sub) < 1e-9 and abs(ya - ya_sub) < 1e-9
+          and abs(4 * xa + 3 * ya - 1) < 1e-9 and abs(2 * xa - ya - 3) < 1e-9)
     # 総合演習1(2): { y＝2x−3, 3x−2y＝4 } を代入法（式変形）で
     #   3x−2(2x−3)＝4 → −x＋6＝4 → x＝2 → y＝1
     xb = -(4 - 6) / 1
@@ -726,9 +735,9 @@ def fig_L08():
                   size=11, sw=MAIN_W, weight_first="bold")
     cv.textbox_px(272, 110, 152, 50, ["代入法（L04）", "まるごと置きかえて消す"],
                   size=11, sw=MAIN_W, weight_first="bold")
-    arrow_px(cv, 200, 62, 140, 106, w=1.4)
-    arrow_px(cv, 280, 62, 340, 106, w=1.4)
-    cv.text_px(240, 92, "文字を1つ消す（どちらでも答えは同じ）", size=11,
+    arrow_px(cv, 164, 62, 140, 106, w=1.4)
+    arrow_px(cv, 316, 62, 340, 106, w=1.4)
+    cv.text_px(240, 98, "文字を1つ消す（どちらでも答えは同じ）", size=9,
                anchor="middle")
     # 下段: 一元一次方程式（合流）
     jx, jy, jw, jh = 150, 208, 180, 46
@@ -738,7 +747,7 @@ def fig_L08():
     arrow_px(cv, 348, 164, 270, 204, w=1.4)
     # 解→場面
     arrow_px(cv, 240, 258, 240, 284, w=1.4)
-    cv.textbox_px(96, 288, 288, 34,
+    cv.textbox_px(72, 288, 336, 34,
                   ["解（組）→ 代入検算・場面に戻して吟味（利用の4ステップ）"],
                   size=11, sw=MAIN_W)
     # わきの注記: 中3への接続（破線枠）
