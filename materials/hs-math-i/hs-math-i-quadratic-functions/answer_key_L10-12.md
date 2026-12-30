@@ -9,7 +9,7 @@ distribution_status: published_draft
 - license: CC-BY-4.0
 - verify_required: 全解答は監修者検証必須。
 - distribution_status: published_draft
-- 検算方針: 各問で「範囲の中・外から1点ずつ代入」または「恒等式の展開確認」を明記。L11の4パターン問題は4つすべて検算。
+- 検算方針: 「範囲の中・外から1点ずつ代入」（解なし・すべての実数のときは片側のみ）や「恒等式の展開確認」などで検算。L11の4パターン問題は4つすべて検算。
 
 ---
 
