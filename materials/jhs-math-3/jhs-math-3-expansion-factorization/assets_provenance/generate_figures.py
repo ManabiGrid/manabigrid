@@ -285,7 +285,7 @@ def fig_L02_blank():
           (10 + 3) * (10 + 5) == 10 ** 2 + 8 * 10 + 15 == 195)
 
     cv = Canvas(430, 250)
-    cv.s = 46.0
+    cv.s = 38.0
     cv.ox, cv.oy = 80, 176
     area_model(cv, [h1, h2], [v1, v2], ["（　）", "（　）"], ["（　）", "（　）"],
                [[None, None], [None, None]], dim_off=0.45)
@@ -320,7 +320,7 @@ def fig_L03():
 
     cv = Canvas(470, 268)
     cv.s = 42.0
-    cv.ox, cv.oy = 70, 186
+    cv.ox, cv.oy = 70, 196
     area_model(cv, [x_len, b_len], [x_len, a_len], ["x", "b"], ["x", "a"],
                [["x²", "bx"], ["ax", "ab"]])
     # bx・ax の2部屋からの「合流」矢印
@@ -437,7 +437,7 @@ def fig_L06():
     arrow_px(cv, 150, 134, 150, 156, w=1.3)
     arrow_px(cv, 410, 134, 410, 156, w=1.3)
     box(150, 182, 232, 48, ["和の符号は？", "＋なら両方＋ ／ −なら両方−"])
-    box(410, 182, 240, 48, ["和の符号は？", "絶対値が大きいほうの符号になる"])
+    box(410, 182, 240, 48, ["和の符号は？", "絶対値が大きいほうの符号。同じなら和は0"], size=11)
     cv.raw('<line x1="30" y1="222" x2="530" y2="222" stroke="#000" '
            'stroke-width="0.8" stroke-dasharray="6 4"/>')
     cv.text_px(40, 246, "例1  x²−7x＋12：", size=FS_CAP, weight="bold")

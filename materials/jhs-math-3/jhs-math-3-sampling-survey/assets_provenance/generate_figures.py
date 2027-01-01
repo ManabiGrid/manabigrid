@@ -198,7 +198,7 @@ def number_line(cv, x0, x1, y, vmin, vmax, step, label_vals, tick_h=4.0,
     n = round((vmax - vmin) / step)
     for i in range(n + 1):
         v = round(vmin + i * step, 10)
-        big = abs(v * 10 - round(v * 2, 10) * 5) < 1e-9  # 0.5刻みか
+        big = abs(v * 2 - round(v * 2)) < 1e-9  # 0.5刻みか
         h = mid_h if big else tick_h
         cv.line(X(v), y - h, X(v), y + h, w=0.9)
     for v in label_vals:
@@ -519,7 +519,7 @@ def fig_L04_worksheet():
     top, bottom = 40, 240
     for i in range(round((AX_MAX - AX_MIN) / 0.1) + 1):
         v = round(AX_MIN + i * 0.1, 10)
-        big = abs(v * 10 - round(v * 2, 10) * 5) < 1e-9
+        big = abs(v * 2 - round(v * 2)) < 1e-9
         cv.line(X(v), top, X(v), bottom, w=0.7 if big else 0.45,
                 color="#bbb" if big else "#ddd")
     cv.rect(x0, top, x1 - x0, bottom - top, sw=1.0)
