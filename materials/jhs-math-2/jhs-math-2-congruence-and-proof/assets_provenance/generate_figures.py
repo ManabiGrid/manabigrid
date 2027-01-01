@@ -1104,7 +1104,7 @@ def fig_L10_1():
     ck.ok("AB=AG（大きな三角形ABGは二等辺）", abs(dist(A, B) - dist(A, G)) < EPS,
           f"AB={dist(A, B):.3f}")
 
-    cv = Canvas(470, 240, scale=34.0)
+    cv = Canvas(470, 254, scale=34.0)
     # 左パネル: △ABCと△DEF
     cv.ox, cv.oy = 80, 190
     cv.polygon([A, B, C])
@@ -1135,8 +1135,10 @@ def fig_L10_1():
     cv.right_angle(C, B, A)
     cv.ticks(A, B, 1)
     cv.ticks(A, G, 1)
-    cv.text_px(128, 224, "△ABCと△DEF（斜辺と他の1辺が等しい）", size=FS_CAP, anchor="middle")
-    cv.text_px(355, 224, "DFをACに重ねて貼るとB・C・Gは一直線", size=FS_CAP, anchor="middle")
+    cv.text_px(128, 225, "△ABCと△DEF", size=FS_CAP, anchor="middle")
+    cv.text_px(128, 242, "（斜辺と他の1辺が等しい）", size=FS_CAP, anchor="middle")
+    cv.text_px(350, 225, "DFをACに重ねて貼ると", size=FS_CAP, anchor="middle")
+    cv.text_px(350, 242, "B・C・Gは一直線", size=FS_CAP, anchor="middle")
 
     return dict(file="L10_fig1_back_to_back.svg", canvas=cv, lesson="L10",
                 title="2つの直角三角形を背中合わせに貼って二等辺三角形を作る図",

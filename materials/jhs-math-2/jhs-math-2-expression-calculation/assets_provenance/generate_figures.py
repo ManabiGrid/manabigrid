@@ -727,7 +727,7 @@ def fig_L09_2():
     arrow_px(cv, 190, 66, 118, 126, w=1.4)
     arrow_px(cv, 250, 66, 322, 126, w=1.4)
     cv.text_px(110, 100, "そのまま読む", size=11, anchor="middle")
-    cv.text_px(322, 100, "変形して読む", size=11, anchor="middle")
+    cv.text_px(330, 100, "変形して読む", size=11, anchor="middle")
     cv.text_px(220, 226, "同じ数が、どの形に整えるかで違う顔を見せる",
                size=FS, anchor="middle", weight="bold")
     cv.text_px(220, 248, "変形の仕方の数だけ、読める事実がある（n＝2 なら 25——たしかに両方 ✓）",

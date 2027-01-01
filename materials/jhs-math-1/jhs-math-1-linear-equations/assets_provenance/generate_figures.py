@@ -594,7 +594,7 @@ def fig_L08():
     ck.ok("不足の言い直し: 総数は7xより12少ない（7x−総数＝12）",
           abs(b * x - total - s) < 1e-9)
 
-    cv = Canvas(540, 288)
+    cv = Canvas(560, 288)
     scale = 5.5                        # 1個 → 5.5px（実測比で描く）
     x0 = 60
     xe = x0 + total * scale            # 総数の右端
