@@ -1258,7 +1258,7 @@ def fig_L04_4():
     seg(cv, fr, C, P, w=AUX_W, dash=DASH)
     seg(cv, fr, A, Q, w=AUX_W, dash=DASH)
     seg(cv, fr, A, R, w=AUX_W, dash=DASH)
-    seg(cv, fr, L1, L2)
+    seg(cv, fr, mid(Q, L2, -0.04), L2)  # Q の先まで直線を延ばす
     for p in (A, B, C, P, Q, R):
         dot_m(cv, fr, p)
     for p, lab, deg in ((A, "A", 200), (B, "B", 225), (C, "C", 270), (P, "P", 270), (Q, "Q", 180), (R, "R", 20)):
