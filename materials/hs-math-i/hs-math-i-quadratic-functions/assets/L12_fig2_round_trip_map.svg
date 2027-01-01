@@ -37,7 +37,7 @@
 <polygon points="396.0,188.0 403.0,184.8 403.0,191.2" fill="#000"/>
 <text x="190.0" y="224.0" font-size="10.5" text-anchor="middle">解＝x軸との共有点のx座標（L08）</text>
 <text x="190.0" y="240.0" font-size="10.5" text-anchor="middle">個数は頂点のy座標と凸の向き（L09）</text>
-<text x="470.0" y="224.0" font-size="10.5" text-anchor="middle">解＝x軸より上（下）の範囲（L10）</text>
-<text x="470.0" y="240.0" font-size="10.5" text-anchor="middle">接点を含むか除くかは等号で（L11）</text>
+<text x="470.0" y="224.0" font-size="10.5" text-anchor="middle">x軸より上（下）の範囲を読む（L10）</text>
+<text x="470.0" y="240.0" font-size="10.5" text-anchor="middle">等号つきなら共有点も含む（L10・L11）</text>
 <text x="330.0" y="260.0" font-size="11" text-anchor="middle">式から頂点を読み、グラフをかき、グラフで方程式・不等式を読む——単元はこの1本の流れ</text>
 </svg>

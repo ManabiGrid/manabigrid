@@ -780,8 +780,9 @@ def fig_L04_2():
           in_wedge((ox, oy), (ox + 10, oy), (x2, y2), c90) and c180[1] < oy and
           in_wedge((ox, oy), (ox + 10, oy), (x3, y3), c180))
     T((ox + x1) / 2, oy + 18 + fs * 0.35, "1")
+    digits = set("".join(digit_runs(labels)))
     ck.ok("ラベルの数字の集合が {0,1,8,9} の部分集合",
-          set("".join(digit_runs(labels))) <= {"0", "1", "8", "9"}, show_set(digit_runs(labels)))
+          digits <= {"0", "1", "8", "9"}, show_set(digits))
     cv.layout_checks(ck)
 
     return {"file": "L04_fig2_circle_points_0_90_180.svg", "lesson": "L04", "canvas": cv,
@@ -847,7 +848,7 @@ def fig_L05_1():
           in_wedge((ox, oy), (ox + 10, oy), (px, py), c1) and
           in_wedge((ox, oy), (ox + 10, oy), (qx, qy), c2))
     ck.ok("ラベルの数字の集合が {0,1,8} の部分集合",
-          set("".join(digit_runs(labels))) <= {"0", "1", "8"}, show_set(digit_runs(labels)))
+          set("".join(digit_runs(labels))) <= {"0", "1", "8"}, show_set(set("".join(digit_runs(labels)))))
     cv.layout_checks(ck)
 
     return {"file": "L05_fig1_supplementary_angle_symmetry.svg", "lesson": "L05", "canvas": cv,
@@ -1113,9 +1114,9 @@ def fig_L08_1():
 
     return {"file": "L08_fig1_two_triangles_ssa.svg", "lesson": "L08", "canvas": cv,
             "title": "2辺と1つの対角で三角形が2つできる図——a=2・b=2√2・A=30°",
-            "desc": "角 A=30° の一方の辺上に A から 2√2 の点 C をとり、C を中心とする半径 2 の円を描くと、もう一方の辺（直線 AB）と2点 B・B′ で交わる。C から直線 AB への垂線 CH の長さ √2 が半径 2 より短いため交点が2つある。△ABC は B=45°、△AB′C は B′=135°。同型の図を描くときは、垂線の長さ・半径・もう1辺の長さの大小（√2<2<2√2）を保つ。",
-            "alt": "2辺と1つの対角で三角形が2つできる図——角 A=30° の2辺のうち一方の上に、A から 2√2 の距離に頂点 C をとり、C を中心とする半径 2 の円がもう一方の辺と2点 B・B′ で交わる。C から辺 AB へ下ろした垂線の長さ √2 が円の半径 2 より短いため交点が2つある。△ABC は角 B=45°、△AB′C は角 B′=135°",
-            "intent": "「2辺と1つの対角」で三角形が2つできる理由を、C を中心とする半径 a の円と角 A のもう一方の辺との交点2つとして見せる（垂線 √2 が半径 2 より短いことが根拠）",
+            "desc": "角 A=30° の一方の辺上に A から 2√2 の点 C をとり、C を中心とする半径 2 の円を描くと、もう一方の辺（半直線 AB）と2点 B・B′ で交わる。C から直線 AB への垂線 CH の長さ √2 より半径 2 が長く、AC=2√2 より短いため交点が2つある。△ABC は B=45°、△AB′C は B′=135°。同型の図を描くときは、垂線の長さ・半径・もう1辺の長さの大小（√2<2<2√2）を保つ。",
+            "alt": "2辺と1つの対角で三角形が2つできる図——角 A=30° の2辺のうち一方の上に、A から 2√2 の距離に頂点 C をとり、C を中心とする半径 2 の円がもう一方の辺と2点 B・B′ で交わる。C から辺 AB へ下ろした垂線の長さ √2 より円の半径 2 が長く、AC=2√2 より短いため交点が2つある。△ABC は角 B=45°、△AB′C は角 B′=135°",
+            "intent": "「2辺と1つの対角」で三角形が2つできる理由を、C を中心とする半径 a の円と角 A のもう一方の辺との交点2つとして見せる（垂線の長さ √2<半径 2<AC=2√2 であることが根拠）",
             "src": "lesson_08.md §3 例題4（2組の答えをまとめた段落の直後・「図で確かめる」の前）",
             "params": "a=2・b=2√2・A=30°／単位長 1=100 px・A=(40,360)（仕様の viewBox 320 高では円が上にはみ出すため 440 高に拡張）／辺 AB・AB′ にラベルを付けない／角ラベル 14 px",
             "checks": ck.items,

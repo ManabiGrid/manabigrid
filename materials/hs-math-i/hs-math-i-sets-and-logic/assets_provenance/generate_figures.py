@@ -200,7 +200,7 @@ def dist(p, q):
 
 
 def circle_pts(c, n=ARC_N):
-    """円 c=(cx, cy, r) を n 点で折れ線近似（角度 0 から反時計回り・決定的）"""
+    """円 c=(cx, cy, r) を n 点で折れ線近似（SVG座標で右端から時計回り・決定的）"""
     cx, cy, r = c
     return [(cx + r * math.cos(2 * math.pi * k / n), cy + r * math.sin(2 * math.pi * k / n))
             for k in range(n)]
@@ -701,7 +701,7 @@ def fig_L04_2():
           all(in_ellipse(p, e2_Q) for p in circle_pts(c2_P, 36)))
     ck.ok("パネル3: Q の円周 36 点がすべて P の楕円内（Q⊂P→必要条件）",
           all(in_ellipse(p, e3_P) for p in circle_pts(c3_Q, 36)))
-    ck.ok("パネル4: 2円は一方が他方を含まず、かつ交わる（|r1−r2| < 中心間距離 < r1＋r2 ＝ 0 < 55 < 100）",
+    ck.ok("パネル4: 2円は一方が他方を含まず、かつ交わる（|r1−r2| < 中心間距離 < r1＋r2、ここでは 0 < 55 < 100）",
           overlap_exists(c4_P, c4_Q) and dist(c4_P[:2], c4_Q[:2]) == 55 and c4_P[2] + c4_Q[2] == 100)
     ck.ok("パネル1: P と Q は同じ円（中心・半径が一致・外側の細線は半径＋3）",
           c_eq_outer[:2] == c_eq[:2] and c_eq_outer[2] == c_eq[2] + 3)
