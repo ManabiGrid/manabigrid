@@ -869,7 +869,8 @@ def fig_L10():
     cv.text_px(220, 28, "ハサミを入れるのは、いつも ＋・− の直前", size=FS,
                anchor="middle", weight="bold")
     # 行1: 2x−3
-    cv.text_px(80, 66, "2x − 3", size=18, anchor="middle", weight="bold")
+    cv.text_px(80, 66, "2x", size=18, anchor="end", weight="bold")
+    cv.text_px(92, 66, "−3", size=18, weight="bold")
     cv.raw(f'<line x1="86" y1="46" x2="86" y2="78" stroke="#000" '
            f'stroke-width="{AUX_W}" stroke-dasharray="{DASH}"/>')
     arrow_px(cv, 138, 60, 180, 60, w=1.4)
@@ -878,8 +879,9 @@ def fig_L10():
     cv.textbox_px(258, 44, 54, 32, ["−3"], size=15, weight_first="bold")
     cv.text_px(330, 65, "項は2つ", size=11, anchor="start")
     # 行2: 5−4x＋1
-    cv.text_px(88, 140, "5 − 4x ＋ 1", size=18, anchor="middle", weight="bold")
-    for cx in (66, 122):
+    for x, term in [(39, "5"), (71, "−4x"), (118, "＋1")]:
+        cv.text_px(x, 140, term, size=18, anchor="middle", weight="bold")
+    for cx in (51, 96):
         cv.raw(f'<line x1="{cx}" y1="120" x2="{cx}" y2="152" stroke="#000" '
                f'stroke-width="{AUX_W}" stroke-dasharray="{DASH}"/>')
     arrow_px(cv, 152, 134, 180, 134, w=1.4)
@@ -924,9 +926,9 @@ def fig_L11():
     cv = Canvas(440, 316)
     cv.add_hatch()
     # 上段: 元の式と切り取り位置
-    cv.text_px(220, 38, "4x − 1 − 2x ＋ 5", size=19, anchor="middle",
-               weight="bold")
-    for cxp in (176, 224, 286):
+    for x, term in [(151, "4x"), (193, "−1"), (239, "−2x"), (288, "＋5")]:
+        cv.text_px(x, 38, term, size=19, anchor="middle", weight="bold")
+    for cxp in (172, 213, 265):
         cv.raw(f'<line x1="{cxp}" y1="18" x2="{cxp}" y2="50" stroke="#000" '
                f'stroke-width="{AUX_W}" stroke-dasharray="{DASH}"/>')
     # 中段: 4つの項カード
@@ -995,14 +997,15 @@ def fig_L12():
     cv.text_px(220, 32, "数×一次式——かっこの中の全員に配る", size=FS,
                anchor="middle", weight="bold")
     # 式と分配の弧矢印（係数2から3xと＋4のそれぞれへ）
-    cv.text_px(120, 108, "2(3x＋4)", size=20, anchor="middle", weight="bold")
+    for x, part in [(84, "2"), (95, "("), (110, "3x"), (131, "＋"), (148, "4"), (159, ")")]:
+        cv.text_px(x, 108, part, size=20, anchor="middle", weight="bold")
     xk = 84                        # 係数2のおよその位置
-    cv.raw(f'<path d="M {xk} 88 Q {xk + 30} 66 {xk + 48} 86" fill="none" '
+    cv.raw(f'<path d="M {xk} 88 Q {xk + 14} 66 {xk + 25} 86" fill="none" '
            'stroke="#000" stroke-width="1.2"/>')
-    arrow_px(cv, xk + 46, 82, xk + 50, 88, w=1.2, head=6)
-    cv.raw(f'<path d="M {xk} 88 Q {xk + 56} 52 {xk + 92} 86" fill="none" '
+    arrow_px(cv, xk + 23, 82, xk + 26, 88, w=1.2, head=6)
+    cv.raw(f'<path d="M {xk} 88 Q {xk + 38} 52 {xk + 63} 86" fill="none" '
            'stroke="#000" stroke-width="1.2"/>')
-    arrow_px(cv, xk + 90, 80, xk + 94, 88, w=1.2, head=6)
+    arrow_px(cv, xk + 60, 80, xk + 64, 88, w=1.2, head=6)
     arrow_px(cv, 196, 102, 248, 102, w=1.6)
     cv.text_px(310, 108, "6x＋8", size=20, anchor="middle", weight="bold")
     cv.text_px(220, 148, "2×3x＝6x　　2×4＝8", size=FS, anchor="middle")

@@ -807,7 +807,7 @@ def fig_L03_1():
     subs = ["決定要素: 方向と距離", "決定要素: 軸の位置", "決定要素: 中心・角・向き"]
     for k, org in enumerate(orgs):
         cv.text((org[0] + 2.0, 4.6), heads[k], size=12, weight="bold")
-        cv.text((org[0] + 2.0, -0.75), subs[k], size=11)
+        cv.text((org[0] + 2.0, -0.32), subs[k], size=11)
     # パネル1: 図形はうすく・矢印（方向と距離）だけ強調
     poly2(cv, [translate(p, orgs[0]) for p in tri1], w=1.2, stroke=GRAY_LINE)
     poly2(cv, [translate(p, orgs[0]) for p in img1], w=1.2, stroke=GRAY_LINE)
@@ -867,7 +867,7 @@ def _pb_checks():
 def fig_L04_1():
     A, B, r, P, Q, M, ck = _pb_checks()
 
-    cv = Canvas(480, 280, scale=62.0, ox=0, oy=150)
+    cv = Canvas(480, 296, scale=62.0, ox=0, oy=150)
     orgs = [(1.95, 0.0), (5.75, 0.0)]
     caps = ["① A・Bを中心に等しい半径の弧", "② 交点P・Qを通る直線をひく"]
     ang = math.degrees(math.atan2(P[1], P[0] - A[0]))   # 交点方向（約40°）
@@ -881,7 +881,7 @@ def fig_L04_1():
         for X, nm, dyy in ((Ag, "A", -0.26), (Bg, "B", -0.26),
                            (Pg, "P", 0.26), (Qg, "Q", -0.28)):
             cv.dot(X)
-            cv.text((X[0], X[1] + dyy), nm, weight="bold")
+            cv.text((X[0] + (0.49 if k and nm in ("P", "Q") else 0), X[1] + dyy), nm, weight="bold")
         if k == 1:
             cv.line((org[0], P[1] + 0.35), (org[0], Q[1] - 0.35), w=2.2)
             Mg = translate(M, org)
@@ -892,7 +892,7 @@ def fig_L04_1():
             cv.ticks(Mg, Bg, n=1)
         cv.text_px(*cv.P((org[0], Q[1] - 0.75)), caps[k], size=FS_CAP,
                    anchor="middle")
-    cv.text_px(240, 272, "弧の途中の印＝半径が等しいしるし。Mは中点・直角マークつき",
+    cv.text_px(240, 286, "弧の途中の印＝半径が等しいしるし。Mは中点・直角マークつき",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L04_fig1_perp_bisector_steps.svg", canvas=cv, lesson="L04",
@@ -923,7 +923,7 @@ def fig_L04_2():
         cv.line(X, Y, w=AUX_W, dash=DASH)
         cv.ticks(X, Y, n=1)
     for X, nm, dxx, dyy in ((A, "A", -0.05, -0.27), (B, "B", 0.05, -0.27),
-                            (P, "P", 0.22, 0.18), (Q, "Q", 0.22, -0.2)):
+                            (P, "P", 0.47, -0.04), (Q, "Q", 0.54, -0.2)):
         cv.dot(X)
         cv.text((X[0] + dxx, X[1] + dyy), nm, weight="bold")
     cv.dot(M)
@@ -970,7 +970,7 @@ def fig_L05_1():
           and abs((a2 - a1) - 60) > 5)
     ck.ok("Pは角の内側", a1 < math.degrees(math.atan2(P[1], P[0])) < a2)
 
-    cv = Canvas(490, 260, scale=58.0, ox=0, oy=205)
+    cv = Canvas(510, 274, scale=58.0, ox=0, oy=205)
     orgs = [(0.5, 0.0), (3.35, 0.0), (6.2, 0.0)]
     caps = ["① O中心の弧→A・B", "② A・B中心に等しい弧→P", "③ 半直線OPをひく"]
     for k, org in enumerate(orgs):
@@ -1001,7 +1001,7 @@ def fig_L05_1():
             cv.angle_arc(Og, Pg, Bg, r=15, n=1)
         cv.text_px(*cv.P((org[0] + 0.95, -0.62)), caps[k], size=FS_CAP,
                    anchor="middle")
-    cv.text_px(245, 252, "②の印＝半径が等しいしるし。③の弧＝2つに分かれた角が等しいしるし",
+    cv.text_px(255, 263, "②の印＝半径が等しいしるし。③の弧＝2つに分かれた角が等しいしるし",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L05_fig1_angle_bisector_steps.svg", canvas=cv, lesson="L05",
@@ -1150,7 +1150,7 @@ def fig_L06_1():
           abs(dist(M1, (0, h4)) - r4) < EPS and abs(dist(M2, (0, h4)) - r4) < EPS
           and dist(reflect_line(M1, (0, h4), (0, -h4)), M2) < EPS)
 
-    cv = Canvas(490, 350, scale=54.0, ox=0, oy=160)
+    cv = Canvas(490, 390, scale=54.0, ox=0, oy=160)
     titles = ["垂直二等分線", "角の二等分線", "垂線"]
     torgs = [(1.5, 0.0), (4.55, 0.0), (7.6, 0.0)]
     for k, org in enumerate(torgs):
@@ -1201,11 +1201,11 @@ def fig_L06_1():
     cv.dot(M2g, r=3.2)
     cv.dot((o[0], o[1] + h4))
     cv.dot((o[0], o[1] - h4))
-    cv.text((o[0] + 1.35, o[1] + 0.7), "共通の骨組み", size=12, weight="bold",
+    cv.text((o[0] + 1.6, o[1] + 0.7), "共通の骨組み", size=12, weight="bold",
             anchor="start")
-    cv.text((o[0] + 1.35, o[1] + 0.3), "等しい半径の2円と", size=11, anchor="start")
-    cv.text((o[0] + 1.35, o[1] - 0.05), "交点を通る対称の軸", size=11, anchor="start")
-    cv.text_px(245, 342, "3つの完成図のどれにも、等しい半径の2円（弧）と、その交点を通る太い軸がある",
+    cv.text((o[0] + 1.6, o[1] + 0.3), "等しい半径の2円と", size=11, anchor="start")
+    cv.text((o[0] + 1.6, o[1] - 0.05), "交点を通る対称の軸", size=11, anchor="start")
+    cv.text_px(245, 378, "3つの完成図のどれにも、等しい半径の2円（弧）と、その交点を通る太い軸がある",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L06_fig1_unified_constructions.svg", canvas=cv, lesson="L06",
@@ -1243,13 +1243,13 @@ def fig_L07_1():
     cv.dot(O)
     cv.text((0.16, -0.06), "O", weight="bold")
     for X, nm, dv in ((A, "A", (-0.2, -0.2)), (B, "B", (0.2, -0.2)),
-                      (C, "C", (0.0, 0.22))):
+                      (C, "C", (0.25, 0.07))):
         cv.dot(X)
         cv.text((X[0] + dv[0], X[1] + dv[1]), nm, weight="bold")
     seg_label(cv, A, B, "弦AB", off=-15)
     cv.text(ray_pt(O, 270, r + 0.28), "弧AB（太い側）", size=12)
-    cv.text_px(210, 30, "Cを通る側も弧。区別するときは間の点を", size=11, anchor="middle")
-    cv.text_px(210, 44, "そえて「弧ACB」のように書く", size=11, anchor="middle")
+    cv.text_px(210, 14, "Cを通る側も弧。区別するときは間の点を", size=11, anchor="middle")
+    cv.text_px(210, 27, "そえて「弧ACB」のように書く", size=11, anchor="middle")
     cv.text_px(215, 290, "弦＝まっすぐな近道・弧＝円周ぞいのまがった道",
                size=FS_CAP, anchor="middle")
 
@@ -1318,7 +1318,7 @@ def fig_L07_2():
     cv.ticks(translate((0, 0), o1), B, n=1)
     cv.right_angle(M, A, (M[0] + n[0], M[1] + n[1]))
     cv.dot(translate((0, 0), o1))
-    cv.text(translate((0.18, 0.12), o1), "O", weight="bold")
+    cv.text(translate((0.18, 0.33), o1), "O", weight="bold")
     for Xp, nm, dv in ((A, "A", (-0.22, 0.14)), (B, "B", (0.0, -0.26))):
         cv.dot(Xp)
         cv.text((Xp[0] + dv[0], Xp[1] + dv[1]), nm, weight="bold")
@@ -1336,14 +1336,14 @@ def fig_L07_2():
                 (Mg[0] + dv[0] * 1.15, Mg[1] + dv[1] * 1.15), w=1.7)
     Xg = translate(X, o2)
     cv.dot(Xg, r=3.2)
-    cv.text((Xg[0] + 0.02, Xg[1] - 0.3), "円の中心", size=11, weight="bold")
+    cv.text((Xg[0] + 0.52, Xg[1] + 0.26), "円の中心", size=11, weight="bold")
     for Xp, nm, dv in ((Ag, "A", (-0.1, 0.24)), (Bg, "B", (-0.24, -0.16)),
                        (Cg, "C", (0.24, -0.12))):
         cv.dot(Xp)
         cv.text((Xp[0] + dv[0], Xp[1] + dv[1]), nm, weight="bold")
     cv.text_px(*cv.P((o1[0], -1.75)), "弦の垂直二等分線は中心を通る",
                size=FS_CAP, anchor="middle")
-    cv.text_px(*cv.P((o2[0], -1.75)), "2本ひけば交点が中心（中心の復元）",
+    cv.text_px(*cv.P((o2[0], -2.00)), "2本ひけば交点が中心（中心の復元）",
                size=FS_CAP, anchor="middle")
     cv.text_px(245, 292, "左の性質を2回使うと、中心の印がない円の中心を作図で見つけられる",
                size=FS_CAP, anchor="middle")
@@ -1412,7 +1412,7 @@ def fig_L09_1():
     ck.ok("おうぎ形の2半径の長さは等しい", True, "同じrで構成")
     ck.ok("弦は描かない（境界は2半径と弧のみ）", True, "構成要素=半径2本+弧")
 
-    cv = Canvas(470, 270, scale=62.0, ox=0, oy=155)
+    cv = Canvas(470, 286, scale=62.0, ox=0, oy=155)
     o1, o2 = (1.75, 0.0), (5.55, -0.35)
     # 左: 円全体の中の切り出し
     circle(cv, o1, r_full, w=MAIN_W, fill=GRAY_FILL)
@@ -1423,17 +1423,17 @@ def fig_L09_1():
     sector(cv, o2, r_alone, a1, a2, fill="none", stroke="#000", w=2.0)
     cv.angle_arc(o2, translate(ray_pt((0, 0), a1, 1), o2),
                  translate(ray_pt((0, 0), a2, 1), o2), r=17, n=1)
-    seg_label(cv, o2, translate(ray_pt((0, 0), a1, r_alone), o2), "半径", off=-14, t=0.55)
-    seg_label(cv, o2, translate(ray_pt((0, 0), a2, r_alone), o2), "半径", off=14, t=0.55)
+    seg_label(cv, o2, translate(ray_pt((0, 0), a1, r_alone), o2), "半径", off=17, t=0.55)
+    seg_label(cv, o2, translate(ray_pt((0, 0), a2, r_alone), o2), "半径", off=-18, t=0.55)
     cv.text(translate(ray_pt((0, 0), (a1 + a2) / 2, r_alone + 0.24), o2), "弧",
             weight="bold")
-    cv.text(translate(ray_pt((0, 0), (a1 + a2) / 2, 0.52), o2), "中心角", size=12)
+    cv.text(translate(ray_pt((0, 0), (a1 + a2) / 2, 0.73), o2), "中心角", size=12)
     cv.dot(o2)
     cv.text_px(*cv.P((o1[0], -1.6)), "円の一部として切り出す",
                size=FS_CAP, anchor="middle")
     cv.text_px(*cv.P((o2[0] + 0.5, -1.25)), "2つの半径と弧で囲まれた図形",
                size=FS_CAP, anchor="middle")
-    cv.text_px(235, 262, "中心角は、おうぎ形が囲んでいる弧の側で測る",
+    cv.text_px(235, 278, "中心角は、おうぎ形が囲んでいる弧の側で測る",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L09_fig1_sector_definition.svg", canvas=cv, lesson="L09",
@@ -1491,7 +1491,7 @@ def fig_L09_2():
             yy = band_y + (i - 1) * 7
             arrow_px(cv, xs[0] + 12, yy, xs[i] - 14, yy, w=1.0, head=5.5,
                      color="#555")
-            cv.text_px((xs[0] + xs[i]) / 2, yy - 3, mul, size=10, anchor="middle")
+            cv.text_px(xs[i] - 29, yy - 3, mul, size=10, anchor="middle")
 
     return dict(file="L09_fig2_proportional_sectors.svg", canvas=cv, lesson="L09",
                 title="弧の長さも面積も中心角に比例（段階図）",
@@ -1588,7 +1588,7 @@ def fig_L11_1():
     ck.ok("交点・接点の座標を厳密計算（接点は真上の1点A）",
           abs(dist(O, (xw, y_sec)) - r) < EPS and abs(dist(O, (0, y_tan)) - r) < EPS)
 
-    cv = Canvas(440, 310, scale=72.0, ox=155, oy=170)
+    cv = Canvas(520, 310, scale=72.0, ox=155, oy=170)
     circle(cv, O, r, w=MAIN_W)
     cv.dot(O)
     cv.text((0.0, -0.22), "O", weight="bold")
@@ -1605,7 +1605,7 @@ def fig_L11_1():
     for yy, lab in labs:
         cv.text((2.0, yy), lab, anchor="start", size=12,
                 weight="bold" if yy == y_tan else None)
-    cv.text_px(160, 296, "直線を円に近づけていくと、共有点が0個→1個→2個と変わる。境目が接線",
+    cv.text_px(260, 296, "直線を円に近づけていくと、共有点が0個→1個→2個と変わる。境目が接線",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L11_fig1_line_circle_positions.svg", canvas=cv, lesson="L11",

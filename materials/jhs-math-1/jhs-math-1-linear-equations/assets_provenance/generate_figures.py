@@ -241,7 +241,7 @@ def fig_L01():
 
 # ===========================================================================
 # 図2: L02 天びんの2コマ（x＋2＝7 → 両皿から2個ずつ取り除く → x＝5）
-# 本文根拠: lesson_02.md 主概念2（袋x＋おもり2個と おもり7個のつり合い）
+# 本文根拠: lesson_02.md 主概念2（袋1つ（中におもりx個）＋おもり2個と おもり7個のつり合い）
 # 答え扱い: x＝5は本文主概念2が明示する解説値のため記載可
 # ===========================================================================
 def fig_L02():
@@ -279,12 +279,12 @@ def fig_L02():
                            anchor="middle", weight="bold")
         cv.text_px(cx, base_y + 24, eq, size=15, anchor="middle", weight="bold")
 
-    balance(118, 168, ["袋 x個", "おもり2個"], ["おもり7個"], "x＋2＝7")
+    balance(118, 168, ["中身x個", "おもり2個"], ["おもり7個"], "x＋2＝7")
     cv.text_px(248, 44, "両皿から", size=11, anchor="middle")
     cv.text_px(248, 58, "おもりを2個ずつ", size=11, anchor="middle")
     cv.text_px(248, 72, "取り除く（性質②）", size=11, anchor="middle")
     arrow_px(cv, 222, 86, 274, 86, w=1.6, head=8)
-    balance(382, 168, ["袋 x個"], ["おもり5個"], "x＝5")
+    balance(382, 168, ["中身x個"], ["おもり5個"], "x＝5")
     cv.text_px(250, 224, "左右から同じだけ取るのだから、天びんはつり合ったまま",
                size=FS_CAP, anchor="middle", weight="bold")
     cv.text_px(250, 246, "——両辺から同じ数を引いても、等しさは崩れない",
@@ -294,7 +294,7 @@ def fig_L02():
                 title="天びんの2コマ（x＋2＝7 → 両皿から2個ずつ → x＝5）",
                 intent="主概念2「等式の性質」の操作イメージの中心図",
                 src="lesson_02.md 主概念2（天びんの段落の直後）",
-                params="左皿=袋x＋おもり2個・右皿=おもり7個→2個ずつ除去→x＝5（本文明示）",
+                params="左皿=袋1つ（中におもりx個）＋おもり2個・右皿=おもり7個→2個ずつ除去→x＝5（本文明示）",
                 checks=ck.items)
 
 
@@ -320,11 +320,11 @@ def fig_L03():
     lx, lw = 28, 200
     cv.textbox_px(lx, 24, lw, 30, ["長い書き方（性質②のフルコース）"],
                   size=11.5, sw=MAIN_W, weight_first="bold", fill="#eee")
-    cv.text_px(lx + lw / 2, 84, "x＋6＝13", size=16, anchor="middle")
+    cv.text_px(lx + lw / 2, 78, "x＋6＝13", size=16, anchor="middle")
     cv.text_px(lx + lw / 2, 118, "x＋6−6＝13−6", size=16, anchor="middle")
-    cv.text_px(lx + lw / 2, 152, "x＝13−6", size=16, anchor="middle", weight="bold")
-    cv.text_px(lx + lw + 4, 104, "両辺から6を引く（性質②）", size=10, anchor="end")
-    cv.text_px(lx + lw + 4, 136, "−6＋6＝0 で左辺が消える", size=10, anchor="end")
+    cv.text_px(lx + lw / 2, 158, "x＝13−6", size=16, anchor="middle", weight="bold")
+    cv.text_px(lx + lw + 4, 96, "両辺から6を引く（性質②）", size=10, anchor="end")
+    cv.text_px(lx + lw + 4, 135, "6−6＝0 で左辺はxだけ", size=10, anchor="end")
     # 右列: 移項（2行）
     rx, rw = 292, 180
     cv.textbox_px(rx, 24, rw, 30, ["短い書き方（移項）"],
@@ -643,7 +643,7 @@ def fig_L08():
            f'stroke-width="{BOLD_W * 0.7}" stroke-dasharray="{DASH}"/>')
     cv.text_px(102, 262, "点線＝足りない分（不足は点線で欠ける）", size=11,
                anchor="start")
-    cv.text_px(300, 280, "上下の線分の全長（＝総数）は同じ。二通りの表し方を等号で結ぶと 4x＋18＝7x−12",
+    cv.text_px(300, 280, "上下の実線の長さ（＝総数）は同じ。二通りの表し方を等号で結ぶと 4x＋18＝7x−12",
                size=11, anchor="middle")
 
     return dict(file="L08_fig1_surplus_shortage_segments.svg", canvas=cv,
