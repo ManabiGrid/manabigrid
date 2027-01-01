@@ -63,7 +63,7 @@ note: 全設問＋stretch設問の解答。英文の解答にはすべて「型�
    - ※短縮形（I'm not happy. ／ She isn't my sister. ／ This isn't my ball.）で書いても正解。
 2. - (1) **He isn't my brother.**（is not → isn't）
    - (2) **You aren't hungry.**（are not → aren't）
-   - ※She's not／He's not／You're not も正しい（この教材で練習した形は isn't／aren't）。
+   - ※He's not／You're not も正しい（この教材で練習した形は isn't／aren't）。
 3. - (1) I not am busy. → **I am not busy.**（not は be の**後ろ**。前には置かない）
    - (2) She is my friend not. → **She is not my friend.**（not は文末ではなく is の直後。短縮形 She isn't my friend. も正解）
 4. （解答例）**I'm not a tennis fan.** ／ **I'm not a music fan.** など。この単元の語彙の範囲では **I'm not a ___ fan.** 型が書きやすい。自己チェック観点: ①主語 ②be ③not が be の直後 ④主語→be の対応。
