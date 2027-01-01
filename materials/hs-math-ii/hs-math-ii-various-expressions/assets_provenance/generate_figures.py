@@ -896,7 +896,7 @@ def fig_L03_1():
     ck.ok("多項式の筆算: 商 x＋3・余り 2", quot == {1: 1, 0: 3} and prem == {0: 2}, f"商={quot}・余り={prem}")
     ck.ok("x²＋5x＋8=(x＋2)(x＋3)＋2（右辺を展開して左辺に戻る）",
           poly_add(poly_mul([2, 1], [3, 1]), [2]) == [8, 5, 1])
-    ck.ok("余りの次数（0次）<割る式の次数（1次）で筆算が止まる", max(prem) < len(B) - 1 + 1 and len(B) - 1 == 1)
+    ck.ok("余りの次数（0次）<割る式の次数（1次）で筆算が止まる", max(prem) < len(B) - 1 and len(B) - 1 == 1)
     shown = [[(d, s) for d, s in terms_of(dct)] for _, dct in prows]
     ck.ok("多項式の筆算の段: x²＋2x→3x＋8→3x＋6→2（本文の手順1〜3と同じ式）",
           [[s for _, s in t] for t in shown] == [["x²", "＋2x"], ["3x", "＋8"], ["3x", "＋6"], ["2"]], f"{shown}")
