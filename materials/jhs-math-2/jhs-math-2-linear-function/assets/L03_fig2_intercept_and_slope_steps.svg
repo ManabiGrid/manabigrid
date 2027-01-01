@@ -58,7 +58,7 @@
 <circle cx="118.0" cy="254.0" r="3" fill="#000"/>
 <circle cx="156.0" cy="178.0" r="3" fill="#000"/>
 <circle cx="80.0" cy="330.0" r="6.5" fill="#fff" stroke="#000" stroke-width="1.4"/>
-<text x="123.7" y="352.9" font-size="11" text-anchor="start">最初の点 (0, 1)＝切片 b</text>
+<text x="123.7" y="352.9" font-size="11" text-anchor="start">最初の点 (0, 1)　切片 b＝1</text>
 <line x1="121.8" y1="342.2" x2="90.7" y2="335.7" stroke="#000" stroke-width="1.1" stroke-dasharray="6 4"/>
 <polygon points="85.3,334.6 91.2,333.3 90.2,338.1" fill="#000"/>
 <text x="175.0" y="256.1" font-size="11.5" text-anchor="start" font-weight="bold">傾き a＝2</text>

@@ -13,11 +13,11 @@
 <rect x="272.0" y="110.0" width="152.0" height="50.0" rx="4" fill="#fff" stroke="#000" stroke-width="1.6"/>
 <text x="348.0" y="131.4" font-size="11" text-anchor="middle" font-weight="bold">代入法（L04）</text>
 <text x="348.0" y="146.3" font-size="11" text-anchor="middle">まるごと置きかえて消す</text>
-<line x1="200.0" y1="62.0" x2="145.6" y2="101.9" stroke="#000" stroke-width="1.4"/>
-<polygon points="140.0,106.0 143.8,99.3 147.5,104.4" fill="#000"/>
-<line x1="280.0" y1="62.0" x2="334.4" y2="101.9" stroke="#000" stroke-width="1.4"/>
-<polygon points="340.0,106.0 332.5,104.4 336.2,99.3" fill="#000"/>
-<text x="240.0" y="92.0" font-size="11" text-anchor="middle">文字を1つ消す（どちらでも答えは同じ）</text>
+<line x1="164.0" y1="62.0" x2="143.4" y2="99.9" stroke="#000" stroke-width="1.4"/>
+<polygon points="140.0,106.0 140.6,98.3 146.1,101.4" fill="#000"/>
+<line x1="316.0" y1="62.0" x2="336.6" y2="99.9" stroke="#000" stroke-width="1.4"/>
+<polygon points="340.0,106.0 333.9,101.4 339.4,98.3" fill="#000"/>
+<text x="240.0" y="98.0" font-size="9" text-anchor="middle">文字を1つ消す（どちらでも答えは同じ）</text>
 <rect x="150.0" y="208.0" width="180.0" height="46.0" rx="4" fill="#fff" stroke="#000" stroke-width="1.92"/>
 <text x="240.0" y="227.1" font-size="12" text-anchor="middle" font-weight="bold">一元一次方程式</text>
 <text x="240.0" y="243.3" font-size="12" text-anchor="middle">（中1で解ける形に帰着）</text>
@@ -27,7 +27,7 @@
 <polygon points="270.0,204.0 274.8,198.0 277.7,203.6" fill="#000"/>
 <line x1="240.0" y1="258.0" x2="240.0" y2="277.0" stroke="#000" stroke-width="1.4"/>
 <polygon points="240.0,284.0 236.8,277.0 243.2,277.0" fill="#000"/>
-<rect x="96.0" y="288.0" width="288.0" height="34.0" rx="4" fill="#fff" stroke="#000" stroke-width="1.6"/>
+<rect x="72.0" y="288.0" width="336.0" height="34.0" rx="4" fill="#fff" stroke="#000" stroke-width="1.6"/>
 <text x="240.0" y="308.9" font-size="11" text-anchor="middle">解（組）→ 代入検算・場面に戻して吟味（利用の4ステップ）</text>
 <rect x="348.0" y="214.0" width="124.0" height="62.0" rx="4" fill="#fff" stroke="#000" stroke-width="1.1" stroke-dasharray="6 4"/>
 <text x="410.0" y="234.5" font-size="10.5" text-anchor="middle" font-weight="bold">中3 二次方程式</text>

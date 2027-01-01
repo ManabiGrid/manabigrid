@@ -455,14 +455,14 @@ def fig_L01_2():
     line_through(cv, O, th1, R, R)
     line_through(cv, O, th2, R, R)
     cv.dot(O)
-    cv.text_px(*(lambda p: (p[0] + 12, p[1] + 14))(cv.P(O)), "O", size=FS, anchor="start", weight="bold")
+    cv.text_px(*(lambda p: (p[0] + 12, p[1] + 20))(cv.P(O)), "O", size=FS, anchor="start", weight="bold")
     for key, lab in [("左上", "62°"), ("右上", "？"), ("右下", "？"), ("左下", "？")]:
         lo, hi = meas[key][1]
         if lab != "？":
             cv.angle_arc(O, ray_pt(O, lo, 1), ray_pt(O, hi, 1), r=17, n=1)
         cv.text(ray_pt(O, (lo + hi) / 2, 44 / cv.s), lab, size=FS,
                 weight="bold" if lab != "？" else None)
-    cv.text_px(210, 232, "2直線が点Oで交わる。？の3つの角を求める（根拠を一言そえて）",
+    cv.text_px(210, 242, "2直線が点Oで交わる。？の3つの角を求める（根拠を一言そえて）",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L01_fig2_vertical_angles_62.svg", canvas=cv, lesson="L01",
@@ -654,7 +654,7 @@ def fig_L03_3():
     cv.line(C, D, w=MAIN_W)
     g = centroid(A, B, C)
     for p, nm in zip((A, B, C), "ABC"):
-        cv.label_out(p, g, nm)
+        cv.label_out(p, (C[0], C[1] + 1) if nm == "C" else g, nm)
     cv.dot(D)
     cv.label_out(D, C, "D", dist=13)
     cv.angle_arc(C, A, D, n=1)      # 外角∠ACD
@@ -696,13 +696,13 @@ def fig_L04_1():
     tri_sum = (angle_deg(A, B, C) + angle_deg(B, C, A) + angle_deg(C, A, B))
     ck.ok("分割された三角形の内角の和=180°", abs(tri_sum - 180) < 1e-6)
 
-    cv = Canvas(420, 260, scale=44.0, ox=210, oy=125)
+    cv = Canvas(420, 260, scale=44.0, ox=210, oy=133)
     cv.polygon(pts)
     cv.line(A, C, w=AUX_W, dash=DASH)    # 対角線（補助線）
     cv.line(A, D, w=AUX_W, dash=DASH)
     g = centroid(*pts)
     for p, nm in zip(pts, "ABCDE"):
-        cv.label_out(p, g, nm)
+        cv.label_out(p, g, nm, dist=8 if nm == "A" else 15)
     for tri, nm in [((A, B, C), "①"), ((A, C, D), "②"), ((A, D, E), "③")]:
         cx, cy = cv.P(centroid(*tri))
         cv.raw(f'<text x="{cx:.1f}" y="{cy + 5:.1f}" font-size="{FS}" '
@@ -751,15 +751,15 @@ def fig_L05_1():
         g = centroid(*tri)
         for p, nm in zip(tri, names):
             cv.label_out(p, g, nm)
-    # 移動の対応を薄い矢印で示す
+    # 移動の対応を薄い破線で示す
     g0, g1, g2 = map(lambda t: cv.P(centroid(*t)), ([A, B, C], DEF, GHI))
     cv.raw(f'<line x1="{g0[0] + 22:.1f}" y1="{g0[1]:.1f}" x2="{g1[0] - 22:.1f}" y2="{g1[1]:.1f}" '
            f'stroke="#999" stroke-width="1.2" stroke-dasharray="{DASH}"/>')
-    cv.raw(f'<line x1="{g1[0] + 22:.1f}" y1="{g1[1]:.1f}" x2="{g2[0] - 22:.1f}" y2="{g2[1]:.1f}" '
-           f'stroke="#999" stroke-width="1.2" stroke-dasharray="{DASH}"/>')
-    cv.text_px((g0[0] + g1[0]) / 2, max(g0[1], g1[1]) + 38, "回転+平行移動",
+    cv.raw(f'<path d="M {g0[0] - 17:.1f} {g0[1] + 24:.1f} V 180 H {g2[0] + 16:.1f} V {g2[1] + 24:.1f}" '
+           f'fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="{DASH}"/>')
+    cv.text_px(117, 168, "回転+平行移動",
                size=FS_CAP, anchor="middle")
-    cv.text_px((g1[0] + g2[0]) / 2, max(g1[1], g2[1]) + 38, "裏返し（対称移動）",
+    cv.text_px(257, 172, "△ABCを裏返して平行移動",
                size=FS_CAP, anchor="middle")
     cv.text_px(250, 208, "どれも移動でぴったり重ねられる＝合同（裏返しも移動のうち）",
                size=FS_CAP, anchor="middle")
@@ -767,7 +767,7 @@ def fig_L05_1():
     return dict(file="L05_fig1_congruent_by_motion.svg", canvas=cv, lesson="L05",
                 title="合同な3つの三角形（回転+平行移動・裏返し）",
                 intent="合同の動的定義の図。非対称な三角形で鏡像が見分けられる（長さの数値なし）",
-                params="基準△ABC(辺2.53/2.10/1.71相当)・回転38度+平行移動・x=1.25軸で鏡映+平行移動",
+                params="基準△ABC(辺2.52/2.12/1.72相当)・回転38度+平行移動・x=1.25軸で鏡映+平行移動",
                 checks=ck.items, forbid=["cm"])
 
 
@@ -835,7 +835,7 @@ def fig_L06_1():
     conds = ["対応する３組の辺がそれぞれ等しい",
              "対応する２組の辺がそれぞれ等しく，その間の角が等しい",
              "対応する１組の辺が等しく，その両端の角がそれぞれ等しい"]
-    ck.ok("条件の文言=lesson_06.md正典の3文言と一致（コードに転記）", len(conds) == 3)
+    ck.ok("lesson_06.mdから転記した合同条件の数は3", len(conds) == 3)
 
     cv = Canvas(500, 470, scale=34.0)
     rows = [("sss", conds[0]), ("sas", conds[1]), ("asa", conds[2])]
@@ -984,7 +984,7 @@ def _build_midpoint_fig(caption):
         cv.label_out(p, O, nm)
     cv.dot(O)
     px, py = cv.P(O)
-    cv.text_px(px + 8, py - 8, "O", size=FS, anchor="start", weight="bold")
+    cv.text_px(px - 5, py - 12, "O", size=FS, anchor="start", weight="bold")
     cv.text_px(210, 238, caption, size=FS_CAP, anchor="middle")
     return cv, ck
 
@@ -1027,7 +1027,7 @@ def fig_L08_1():
     cv.text((0.0, -0.28), "底辺", size=FS_CAP)
     for v, other in [(B, C), (C, B)]:
         angle_label(cv, v, A, other, "底角", r=40, size=FS_CAP)
-    cv.text_px(210, 238, "等しい2辺の間の角＝頂角、向かい合う辺＝底辺、底辺の両端＝底角",
+    cv.text_px(210, 238, "等しい2辺の間の角＝頂角、向かい合う辺＝底辺、底辺の両端の角＝底角",
                size=FS_CAP, anchor="middle")
 
     return dict(file="L08_fig1_isosceles_terms.svg", canvas=cv, lesson="L08",
@@ -1110,7 +1110,7 @@ def fig_L10_1():
     cv.polygon([A, B, C])
     gt = centroid(A, B, C)
     for p, nm in zip((A, B, C), "ABC"):
-        cv.label_out(p, gt, nm)
+        cv.label_out(p, gt, nm, dist=9 if nm == "B" else 15)
     cv.right_angle(C, B, A)
     cv.ticks(A, B, 1)
     cv.ticks(A, C, 2)
@@ -1122,7 +1122,7 @@ def fig_L10_1():
     cv.right_angle(F, E, Dp)
     cv.ticks(Dp, E, 1)
     cv.ticks(Dp, F, 2)
-    # 右パネル: 合成図（DFをACに重ねて裏返し貼り・△ABG）
+    # 右パネル: 合成図（DFをACに重ねて貼り合わせ・△ABG）
     cv.ox = 350
     cv.polygon([A, B, G])
     cv.line(A, C, w=MAIN_W)
@@ -1136,7 +1136,7 @@ def fig_L10_1():
     cv.ticks(A, B, 1)
     cv.ticks(A, G, 1)
     cv.text_px(128, 224, "△ABCと△DEF（斜辺と他の1辺が等しい）", size=FS_CAP, anchor="middle")
-    cv.text_px(360, 224, "DFをACに重ねて貼るとB・C・Gは一直線", size=FS_CAP, anchor="middle")
+    cv.text_px(355, 224, "DFをACに重ねて貼るとB・C・Gは一直線", size=FS_CAP, anchor="middle")
 
     return dict(file="L10_fig1_back_to_back.svg", canvas=cv, lesson="L10",
                 title="2つの直角三角形を背中合わせに貼って二等辺三角形を作る図",
@@ -1472,7 +1472,7 @@ def fig_L14_1():
 def fig_L15_1():
     cv, ck = _build_midpoint_fig(
         "L07で証明を書いた、あの図（OはAB・CDそれぞれの中点）")
-    ck.ok("L07_fig1と同一パラメータ（再掲）", _midpoint_cross_points() is not None)
+    ck.ok("L07_fig1と共通の関数から座標を取得（再掲）", _midpoint_cross_points() is not None)
     return dict(file="L15_fig1_revisit_midpoint.svg", canvas=cv, lesson="L15",
                 title="中点Oで交わる2線分AB・CDと、結んだ線分AC・BD（L07の再掲）",
                 intent="L07の証明図の再掲（読み返し活動の出発点）。仮定のティックのみ示す",

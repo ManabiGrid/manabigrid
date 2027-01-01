@@ -194,7 +194,8 @@ def num_label(v):
 
 def axes_math(cv, xmin, xmax, ymin, ymax, xlabel="x", ylabel="y",
               xticks=None, yticks=None, xlabels=None, ylabels=None,
-              fs_tick=10, grid=False, yaxis_w=1.2, xaxis_w=1.2, tick=3.2):
+              fs_tick=10, grid=False, yaxis_w=1.2, xaxis_w=1.2, tick=3.2,
+              above=(), right=(), offset_x=None):
     """座標平面（軸・矢印・目盛・O）。目盛位置は整数レンジから計算配置"""
     if grid:
         for gx in range(math.ceil(xmin), math.floor(xmax) + 1):
@@ -225,15 +226,15 @@ def axes_math(cv, xmin, xmax, ymin, ymax, xlabel="x", ylabel="y",
                f'y2="{y0px + tick:.1f}" stroke="#000" stroke-width="1"/>')
     for i in xlabels:
         px, _ = cv.P((i, 0))
-        cv.text_px(px, y0px + 14, num_label(i), size=fs_tick, anchor="middle")
+        cv.text_px(px + (offset_x or {}).get(i, 0), y0px + (-7 if i in above else 14), num_label(i), size=fs_tick, anchor="middle")
     for i in yticks:
         _, py = cv.P((0, i))
         cv.raw(f'<line x1="{x0px - tick:.1f}" y1="{py:.1f}" x2="{x0px + tick:.1f}" '
                f'y2="{py:.1f}" stroke="#000" stroke-width="1"/>')
     for i in ylabels:
         _, py = cv.P((0, i))
-        cv.text_px(x0px - 6, py + fs_tick * 0.35, num_label(i), size=fs_tick,
-                   anchor="end")
+        cv.text_px(x0px + (6 if i in right else -6), py + fs_tick * 0.35, num_label(i), size=fs_tick,
+                   anchor="start" if i in right else "end")
 
 
 def x_range_for(f, xlo, xhi, ylo, yhi):
@@ -258,9 +259,9 @@ class Checker:
 
 
 # ===========================================================================
-# 図1: L01 水そうの水位のうつりかわり（y＝3x と y＝3x＋2 の対比・グラフにはしない）
-# 仕様源: notes/lesson_01_notes.md §1 L01_fig1（L3先取り回避のため水位図）
-# 答え扱い: 数値はすべて本文解説中の与件（0L/2Lスタート・毎分3L・x=0,1,2の水位）
+# 図1: L01 水そうの水の量のうつりかわり（y＝3x と y＝3x＋2 の対比・グラフにはしない）
+# 仕様源: notes/lesson_01_notes.md §1 L01_fig1（L3先取り回避のため水の量の図）
+# 答え扱い: 数値はすべて本文解説中の与件（0L/2Lスタート・毎分3L・x=0,1,2の水の量）
 # ===========================================================================
 def fig_L01_1():
     # --- パラメータ（lesson_01.md 主概念1 と一致させる） ---
@@ -273,8 +274,8 @@ def fig_L01_1():
     lv1 = [f1(x) for x in xs]
     lv2 = [f2(x) for x in xs]
     ck = Checker()
-    ck.ok("①y＝3xの水位は本文どおり 0,3,6 L（x＝0,1,2）", lv1 == [0, 3, 6])
-    ck.ok("②y＝3x＋2の水位は本文どおり 2,5,8 L（x＝0,1,2）", lv2 == [2, 5, 8])
+    ck.ok("①y＝3xの水の量は本文どおり 0,3,6 L（x＝0,1,2）", lv1 == [0, 3, 6])
+    ck.ok("②y＝3x＋2の水の量は本文どおり 2,5,8 L（x＝0,1,2）", lv2 == [2, 5, 8])
     ck.ok("どちらも毎分3Lの同じペース（隣接差がすべて3）",
           [b - a for a, b in zip(lv1, lv1[1:])] == [3, 3]
           and [b - a for a, b in zip(lv2, lv2[1:])] == [3, 3])
@@ -320,10 +321,10 @@ def fig_L01_1():
                size=FS_CAP, anchor="middle")
 
     return dict(file="L01_fig1_tank_water_level.svg", canvas=cv, lesson="L01",
-                title="水そうの水位のうつりかわり（y＝3x と y＝3x＋2 の対比）",
+                title="水そうの水の量のうつりかわり（y＝3x と y＝3x＋2 の対比）",
                 intent="主概念1の場面の可視化。座標平面のグラフにはしない（L3先取り回避）",
                 src="lesson_01.md 主概念1",
-                params="毎分3L・はじめ0Lと2L・x＝0,1,2の水位(0,3,6 / 2,5,8)は式から計算",
+                params="毎分3L・はじめ0Lと2L・x＝0,1,2の水の量(0,3,6 / 2,5,8)は式から計算",
                 checks=ck.items,
                 rb_texts=rb_texts + ["y＝3x", "y＝3x＋2", "0分", "1分", "2分"],
                 rb_absent=["傾き", "切片", "変化の割合"],
@@ -561,7 +562,7 @@ def fig_L03_2():
         cv.dot((x, f(x)), r=3)
         pts_px.append(cv.P((x, f(x))) + (f"({x},{f(x)})",))
     cv.open_dot((0, b), r=6.5, w=1.4)
-    cv.text((1.15, 0.5), f"最初の点 (0, {b})＝切片 b", size=11, anchor="start")
+    cv.text((1.15, 0.5), f"最初の点 (0, {b})　切片 b＝{b}", size=11, anchor="start")
     arrow_math(cv, (1.1, 0.68), (0.14, b - 0.12), w=1.1, head=5.5, dash=DASH)
     cv.text((2.5, 3.05), f"傾き a＝{a}", size=11.5, anchor="start", weight="bold")
     cv.text((2.5, 2.42), f"（右へ1で上へ{a}）", size=10, anchor="start")
@@ -577,7 +578,7 @@ def fig_L03_2():
                 src="lesson_03.md 主概念2",
                 params="y＝2x＋1・b＝1・a＝2・階段の角(1,1)(2,3)は式から計算",
                 checks=ck.items,
-                rb_texts=["最初の点 (0, 1)＝切片 b", "傾き a＝2", "右へ1", "上へ2"],
+                rb_texts=["最初の点 (0, 1)　切片 b＝1", "傾き a＝2", "右へ1", "上へ2"],
                 rb_absent=["y＝2x−3"],    # 練習2の答えの直線を混ぜない
                 rb_circles=[(px, py, lab) for px, py, lab in pts_px])
 
@@ -608,7 +609,7 @@ def fig_L04_1():
     cv.dot((0, b), r=3)
     pts_px.append(cv.P((0, b)) + ("(0,2)",))
     cv.open_dot((0, b), r=6.5, w=1.4)
-    cv.text((0.55, 1.1), f"① y軸との交点 (0, {b})＝切片 b", size=11, anchor="start")
+    cv.text((0.55, 1.1), f"① 交点 (0, {b})　切片 b＝{b}", size=11, anchor="start")
     arrow_math(cv, (0.5, 1.32), (0.1, 1.78), w=1.1, head=5.5, dash=DASH)
     # ② 傾きの階段
     arrow_math(cv, (0, b), (1, b), w=1.3, head=6)
@@ -635,7 +636,7 @@ def fig_L04_1():
                 src="lesson_04.md 主概念1",
                 params="y＝3x＋2・(0,2)(1,5)(2,8)は式から計算／確かめ点(2,8)は本文明示値",
                 checks=ck.items,
-                rb_texts=["① y軸との交点 (0, 2)＝切片 b", "② 傾き a＝3",
+                rb_texts=["① 交点 (0, 2)　切片 b＝2", "② 傾き a＝3",
                           "右へ1", "上へ3", "y＝3x＋2"],
                 rb_absent=[],
                 rb_circles=[(px, py, lab) for px, py, lab in pts_px])
@@ -668,11 +669,11 @@ def fig_L04_2():
     cv.dot((0, b), r=3)
     pts_px.append(cv.P((0, b)) + ("(0,3)",))
     cv.open_dot((0, b), r=6.5, w=1.4)
-    cv.text((-0.98, 4.55), f"y軸の交点 (0, {b})", size=11, anchor="start")
-    arrow_math(cv, (-0.32, 4.32), (-0.07, 3.3), w=1.1, head=5.5, dash=DASH)
+    cv.text((0.35, 4.75), f"y軸の交点 (0, {b})", size=11, anchor="start")
+    arrow_math(cv, (0.25, 4.46), (0.07, 3.3), w=1.1, head=5.5, dash=DASH)
     arrow_math(cv, (0, b), (1, b), w=1.3, head=6)
     arrow_math(cv, (1, b), (1, f(1)), w=1.3, head=6)
-    cv.text((0.5, b - 0.55), "右へ1", size=10.5)
+    cv.text((0.65, b + 0.45), "右へ1", size=10.5)
     cv.text((1.1, b + a / 2), "下へ2", size=10.5, anchor="start")
     cv.dot((1, f(1)), r=3)
     pts_px.append(cv.P((1, f(1))) + ("(1,1)",))
@@ -720,22 +721,22 @@ def fig_L04_3():
     ck.ok("答えの分離: 練習1の答え（切片1）とは別直線（b＝−1≠1）", b != ans1_b)
 
     cv = Canvas(370, 334, scale=34, ox=60, oy=162)
-    axes_math(cv, -1, 7, -3, 4, grid=True, fs_tick=9.5)
+    axes_math(cv, -1, 7, -3, 4, grid=True, fs_tick=9.5, above=(1,), offset_x={3: 6})
     lo, hi = x_range_for(lambda x: float(f(F(x))), -0.9, 6.95, -2.85, 3.9)
     cv.line((lo, float(f(F(lo)))), (hi, float(f(F(hi)))), w=MAIN_W)
     pts_px = []
     # 大またの階段（右へ3・上へ2）——角は式から計算
     arrow_math(cv, (0, float(f(0))), (3, float(f(0))), w=1.3, head=6)
     arrow_math(cv, (3, float(f(0))), (3, float(f(3))), w=1.3, head=6)
-    cv.text((1.5, float(f(0)) - 0.62), "右へ3", size=10.5)
-    cv.text((2.86, 0.4), "上へ2", size=10.5, anchor="end")
+    cv.text((2.0, float(f(0)) - 0.62), "右へ3", size=10.5)
+    cv.text((3.2, 0.4), "上へ2", size=10.5, anchor="start")
     for x, emph in ((0, True), (3, True), (6, False)):
         cv.dot((x, float(f(x))), r=3)
         pts_px.append(cv.P((x, float(f(x)))) + (f"({x},{f(x)})",))
         if emph:
             cv.open_dot((x, float(f(x))), r=6.5, w=1.4)
-    cv.text((-0.16, -1.85), f"(0, {num_label(str(f(0)))})", size=11, anchor="end")
-    cv.text((3.14, 1.62), f"(3, {f(3)})", size=11, anchor="start")
+    cv.text((-0.62, -0.83), f"(0, {num_label(str(f(0)))})", size=11, anchor="end")
+    cv.text((2.85, 1.62), f"(3, {f(3)})", size=11, anchor="end")
     cv.text((6.15, 2.55), f"(6, {f(6)})", size=10.5, anchor="start", fill="#666")
     cv.text((0.55, 2.6), "傾き＝2÷3＝2/3", size=12, anchor="start", weight="bold")
     # 右へ1では格子点に乗らないことの注記
@@ -789,7 +790,7 @@ def fig_L04_4():
           True)
 
     cv = Canvas(380, 505, scale=34, ox=130, oy=270)
-    axes_math(cv, xmin, xmax, ymin, ymax, grid=True, fs_tick=9.5)
+    axes_math(cv, xmin, xmax, ymin, ymax, grid=True, fs_tick=9.5, right=(-4,))
     pts_px = []
     for name, f, a, b in lines:
         lo, hi = x_range_for(f, xmin + 0.1, xmax - 0.1, ymin + 0.2, ymax - 0.2)
@@ -857,7 +858,7 @@ def fig_L04_5():
           True)
 
     cv = Canvas(420, 408, scale=34, ox=160, oy=240)
-    axes_math(cv, xmin, xmax, ymin, ymax, grid=True, fs_tick=9.5)
+    axes_math(cv, xmin, xmax, ymin, ymax, grid=True, fs_tick=9.5, above=(-3, 2))
     pts_px = []
     for name, f, lat in (("エ", fE, latE), ("オ", fO, latO)):
         lo, hi = x_range_for(lambda x, f=f: float(f(F(x))),
@@ -934,7 +935,7 @@ def fig_L05_1():
             anchor="end")
     cv.text((p2[0] + 0.18, p2[1] - 0.15), f"({p2[0]}, {p2[1]})", size=11,
             anchor="start")
-    cv.text((2.28, 8.85), "y＝2x＋3", size=12.5, anchor="start", weight="bold")
+    cv.text((4.2, 8.85), "y＝2x＋3", size=12.5, anchor="start", weight="bold")
     cv.text_px(170, 444, "1点だけなら、通る直線は何本もある（うすい線）",
                size=FS_CAP, anchor="middle")
     cv.text_px(170, 464, "——2点目が加わると、通る直線は y＝2x＋3 の1本に決まる",
@@ -1000,8 +1001,8 @@ def fig_L06_1():
             anchor="start")
     arrow_math(cv, (2.1, 5.0), (float(xi) + 0.18, float(yi) + 0.28), w=1.1,
                head=5.5, dash=DASH)
-    cv.text((2.62, 0.95), "y＝−2x＋6", size=11.5, anchor="start", weight="bold")
-    cv.text((2.62, 0.45), "（2x＋y＝6）", size=10, anchor="start", fill="#666")
+    cv.text((3.03, 0.95), "y＝−2x＋6", size=11.5, anchor="start", weight="bold")
+    cv.text((3.03, 0.45), "（2x＋y＝6）", size=10, anchor="start", fill="#666")
     cv.text((3.5, 3.1), "y＝−(1/2)x＋4", size=11.5, anchor="start", weight="bold")
     cv.text((3.5, 2.6), "（x＋2y＝8）", size=10, anchor="start", fill="#666")
     cv.text_px(220, 372, "2つの方程式のグラフを1つの座標平面にかくと、1点で交わる",
@@ -1076,14 +1077,14 @@ def fig_L07_1():
     for x in (0, xmax_dom):                   # 端点●（変域に含む）
         cv.dot((x, f(x)), r=3.2)
         pts_px.append(cv.P((x, f(x))) + (f"端点({x},{f(x)})",))
-    cv.text((0.25, 6.3), f"(0, {f(0)})", size=10.5, anchor="start")
+    cv.text((0.55, 2.4), f"(0, {f(0)})", size=10.5, anchor="start")
     cv.text((12.25, 37.2), f"(12, {f(12)})", size=10.5, anchor="start")
     cv.text((5.1, 30.5), "y＝3x＋4", size=12.5, anchor="start", weight="bold")
     cv.text((6, 2.0), "xの変域 0 ≤ x ≤ 12", size=10.5, anchor="middle",
             weight="bold")
     cv.text((0.35, 33.5), "yの変域 4 ≤ y ≤ 40", size=10.5, anchor="start",
             weight="bold")
-    cv.text_px(235, 400, "水そうの深さ y＝3x＋4 が場面を表すのは 0 ≤ x ≤ 12（満水まで）だけ",
+    cv.text_px(235, 400, "水の深さ y＝3x＋4 が場面を表すのは 0 ≤ x ≤ 12（満水まで）だけ",
                size=11.5, anchor="middle")
     cv.text_px(235, 420, "（12分をこえると、式では計算できても場面には合わない）",
                size=11.5, anchor="middle")
@@ -1195,7 +1196,7 @@ def fig_L08_1():
     # 式⇄グラフ（L03: かく／L04: 読む）
     arrow_px(cv, 322, 150, 388, 92, w=1.4)
     arrow_px(cv, 376, 86, 310, 144, w=1.4)
-    cv.text_px(368, 112, "L03 かく", size=10.5, anchor="start", weight="bold")
+    cv.text_px(368, 124, "L03 かく", size=10.5, anchor="start", weight="bold")
     cv.text_px(302, 132, "L04 読む", size=10.5, anchor="end", weight="bold")
     # 場面⇄式（L01/L07）
     arrow_px(cv, 244, 290, 244, 208, w=1.4)

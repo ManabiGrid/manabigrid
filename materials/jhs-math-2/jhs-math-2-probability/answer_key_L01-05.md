@@ -3,7 +3,7 @@ verify_required: true
 distribution_status: published_draft
 unit: jhs-math-2-probability / 解答編（L01〜L05・確率の意味＋求め方前半）
 lane: answer_key（本文と分離。生徒・自習版ビューでのみ本文と合流）
-note: 全設問に数え上げの根拠（樹形図・表・場合の列挙）を付す。stretch設問（S）を含む
+note: 準備運動・練習の解答。確率の求め方を樹形図・表や計算で示す。stretch設問（S）を含む
 ---
 
 # 解答編 L01〜L05（確率の意味・樹形図・二次元の表）
